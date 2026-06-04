@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who's the Biggest Friends Fan?</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --eggplant: #f4f8ff;
+      --plum: #9dc9ff;
+      --wine: #3e7dff;
+      --mustard: #4caeff;
+      --honey: #87e3ff;
+      --cream: #030812;
+      --paper: #091221;
+      --mocha: #d6e6ff;
+      --latte: #89a5cf;
+      --rose: #65d9ff;
+      --sage: #2757a3;
+      --success: #57e2c2;
+      --success-soft: rgba(8, 42, 50, 0.88);
+      --danger: #ff7e9c;
+      --danger-soft: rgba(58, 16, 31, 0.84);
+      --ink: #f4f8ff;
+      --muted: #a8bddb;
+      --surface-1: rgba(6, 12, 22, 0.96);
+      --surface-2: rgba(9, 19, 35, 0.92);
+      --surface-3: rgba(12, 26, 47, 0.9);
+      --line: rgba(122, 176, 255, 0.16);
+      --line-strong: rgba(122, 176, 255, 0.34);
+      --shadow-lg: 0 30px 100px rgba(1, 5, 14, 0.74);
+      --shadow-md: 0 18px 42px rgba(3, 9, 20, 0.48);
+      --shadow-sm: 0 10px 20px rgba(4, 11, 24, 0.32);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --transition: 180ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(76, 174, 255, 0.22), transparent 26%),
+        radial-gradient(circle at 82% 18%, rgba(101, 217, 255, 0.16), transparent 20%),
+        radial-gradient(circle at 78% 84%, rgba(62, 125, 255, 0.18), transparent 28%),
+        linear-gradient(150deg, #010205 0%, #050b14 32%, #071120 62%, #02050b 100%);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 38vw;
+      height: 38vw;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(12px);
+      animation: drift 18s ease-in-out infinite;
+    }
+
+    body::before {
+      top: -8vw;
+      left: -6vw;
+      background: radial-gradient(circle, rgba(76, 174, 255, 0.22), transparent 62%);
+    }
+
+    body::after {
+      right: -10vw;
+      bottom: -10vw;
+      background: radial-gradient(circle, rgba(101, 217, 255, 0.18), transparent 60%);
+      animation-delay: -8s;
+    }
+
+    @keyframes drift {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(24px, -16px, 0) scale(1.08);
+      }
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .app-shell {
+      width: min(1040px, 100%);
+      background: linear-gradient(180deg, rgba(5, 10, 19, 0.98), rgba(8, 15, 27, 0.99));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      z-index: 1;
+    }
+
+    .app-shell::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: calc(var(--radius-xl) - 10px);
+      border: 1px solid rgba(135, 227, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .app-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 0%, rgba(135, 227, 255, 0.08) 18%, transparent 36%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 24%);
+      pointer-events: none;
+    }
+
+    .screen {
+      display: none;
+      min-height: 760px;
+      position: relative;
+      z-index: 1;
+      padding: 40px;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fade-up 320ms ease;
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--eggplant);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      color: var(--eggplant);
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--plum);
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(76, 174, 255, 0.1);
+      color: var(--honey);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(135, 227, 255, 0.12);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mustard);
+      box-shadow: 14px 0 0 var(--rose), 28px 0 0 var(--wine);
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-layout {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+      min-height: 680px;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 18px;
+      max-width: 620px;
+    }
+
+    .hero-copy p.lead {
+      font-size: 1.08rem;
+      color: var(--mocha);
+      max-width: 54ch;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .player-chip,
+    .level-chip,
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 700;
+    }
+
+    .player-chip {
+      background: linear-gradient(135deg, rgba(22, 48, 88, 0.62), rgba(10, 23, 41, 0.95));
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .player-chip span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .player-chip.sun span {
+      background: var(--mustard);
+      box-shadow: 0 0 0 4px rgba(76, 174, 255, 0.16);
+    }
+
+    .player-chip.berry span {
+      background: var(--rose);
+      box-shadow: 0 0 0 4px rgba(101, 217, 255, 0.16);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .button {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition), border-color var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button:active {
+      transform: translateY(0);
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, #122b51, #2e6dff);
+      color: #f7fbff;
+    }
+
+    .button.secondary {
+      background: rgba(10, 20, 36, 0.82);
+      color: var(--mocha);
+      border: 1px solid var(--line);
+    }
+
+    .button.highlight {
+      background: linear-gradient(135deg, var(--mustard), var(--honey));
+      color: #041120;
+      box-shadow: 0 14px 28px rgba(76, 174, 255, 0.26);
+    }
+
+    .hero-card,
+    .panel,
+    .question-card,
+    .result-card,
+    .score-card,
+    .mini-card {
+      background: rgba(10, 19, 35, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card {
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+      align-content: start;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top right, rgba(101, 217, 255, 0.14), transparent 34%),
+        linear-gradient(180deg, rgba(9, 17, 31, 0.94), rgba(7, 13, 24, 0.96));
+    }
+
+    .hero-card h3 {
+      font-size: 1.35rem;
+    }
+
+    .stats-grid,
+    .level-grid,
+    .rules-grid,
+    .results-grid,
+    .score-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mini-card {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--eggplant);
+      margin-bottom: 6px;
+    }
+
+    .mini-card span {
+      color: var(--latte);
+      font-size: 0.9rem;
+    }
+
+    .level-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .level-pill {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 18, 33, 0.86);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+
+    .level-pill strong {
+      font-size: 1.1rem;
+      color: var(--eggplant);
+    }
+
+    .level-pill span {
+      font-size: 0.92rem;
+      color: var(--latte);
+    }
+
+    .level-pill.easy {
+      box-shadow: inset 0 0 0 1px rgba(87, 226, 194, 0.16);
+    }
+
+    .level-pill.normal {
+      box-shadow: inset 0 0 0 1px rgba(76, 174, 255, 0.16);
+    }
+
+    .level-pill.hard {
+      box-shadow: inset 0 0 0 1px rgba(101, 217, 255, 0.18);
+    }
+
+    .rules-layout,
+    .interstitial-layout,
+    .results-layout {
+      display: grid;
+      gap: 28px;
+      align-content: start;
+      min-height: 680px;
+    }
+
+    .rules-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel {
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .rules-list li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(8, 16, 29, 0.84);
+      border: 1px solid var(--line);
+    }
+
+    .rules-list strong {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(76, 174, 255, 0.14);
+      color: var(--honey);
+      font-size: 0.8rem;
+    }
+
+    .interstitial-layout {
+      text-align: center;
+      justify-items: center;
+      padding-top: 48px;
+    }
+
+    .interstitial-card {
+      width: min(720px, 100%);
+      padding: 34px;
+      display: grid;
+      gap: 20px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at top, rgba(101, 217, 255, 0.16), transparent 40%),
+        linear-gradient(180deg, rgba(9, 18, 32, 0.94), rgba(5, 11, 20, 0.98));
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .interstitial-ring {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.12), transparent 30%), linear-gradient(135deg, #14305d, #4caeff);
+      color: #f7fbff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 18px 36px rgba(76, 174, 255, 0.18);
+      animation: pulse-ring 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    .interstitial-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .stat-chip {
+      background: rgba(10, 20, 36, 0.84);
+      color: var(--mocha);
+      border: 1px solid var(--line);
+    }
+
+    .quiz-layout {
+      display: grid;
+      gap: 22px;
+      align-content: start;
+    }
+
+    .top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .top-strip .badge-row {
+      gap: 10px;
+    }
+
+    .quiz-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(12, 25, 43, 0.84);
+      color: var(--mocha);
+      border: 1px solid var(--line);
+    }
+
+    .quiz-pill.player::before,
+    .score-card .score-name::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--mustard);
+      display: inline-block;
+    }
+
+    .quiz-pill.player.berry::before,
+    .score-card.berry .score-name::before {
+      background: var(--rose);
+    }
+
+    .score-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .score-card {
+      padding: 22px;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .score-card.active {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: 0 18px 34px rgba(76, 174, 255, 0.16);
+    }
+
+    .score-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -34px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(76, 174, 255, 0.12);
+    }
+
+    .score-card.berry::after {
+      background: rgba(101, 217, 255, 0.12);
+    }
+
+    .score-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--latte);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+    }
+
+    .score-value {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--eggplant);
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .score-meta {
+      color: var(--latte);
+      font-size: 0.92rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-panel,
+    .question-card {
+      padding: 26px;
+    }
+
+    .progress-panel {
+      background: rgba(10, 19, 35, 0.82);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--latte);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--wine), var(--honey));
+      box-shadow: 0 0 24px rgba(101, 217, 255, 0.24);
+      transition: width 220ms ease;
+    }
+
+    .spark-panel {
+      display: grid;
+      grid-template-columns: 0.9fr 0.9fr 1.2fr;
+      gap: 16px;
+    }
+
+    .spark-card {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(10, 21, 39, 0.94), rgba(6, 13, 24, 0.96));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spark-card::after {
+      content: "";
+      position: absolute;
+      right: -26px;
+      bottom: -36px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(76, 174, 255, 0.22), transparent 68%);
+      pointer-events: none;
+    }
+
+    .spark-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      color: var(--latte);
+    }
+
+    .spark-value {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .spark-card p {
+      color: var(--mocha);
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-meter {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-meter-fill {
+      width: 6%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--wine), var(--honey));
+      box-shadow: 0 0 18px rgba(101, 217, 255, 0.28);
+      transition: width 220ms ease;
+    }
+
+    .question-card {
+      display: grid;
+      gap: 22px;
+      background:
+        radial-gradient(circle at top right, rgba(101, 217, 255, 0.12), transparent 28%),
+        linear-gradient(180deg, rgba(10, 20, 36, 0.94), rgba(6, 12, 22, 0.98));
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--latte);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .question-text {
+      font-size: clamp(1.35rem, 3vw, 2.1rem);
+      color: var(--eggplant);
+      line-height: 1.3;
+    }
+
+    .options {
+      display: grid;
+      gap: 14px;
+    }
+
+    .option {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(9, 19, 35, 0.9);
+      padding: 16px 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+      box-shadow: 0 8px 16px rgba(4, 11, 24, 0.24);
+      color: var(--ink);
+    }
+
+    .option:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: 0 14px 28px rgba(76, 174, 255, 0.12);
+      background: rgba(12, 25, 45, 0.98);
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .option-label {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: rgba(76, 174, 255, 0.12);
+      color: var(--honey);
+    }
+
+    .option.selected {
+      border-color: var(--line-strong);
+      background: rgba(76, 174, 255, 0.12);
+    }
+
+    .option.correct {
+      border-color: rgba(47, 125, 77, 0.3);
+      background: var(--success-soft);
+    }
+
+    .option.correct .option-label {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option.incorrect {
+      border-color: rgba(180, 64, 57, 0.3);
+      background: var(--danger-soft);
+    }
+
+    .option.incorrect .option-label {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback {
+      display: none;
+      gap: 10px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      line-height: 1.55;
+    }
+
+    .feedback.show {
+      display: grid;
+      animation: fade-up 220ms ease;
+    }
+
+    .feedback.success {
+      background: var(--success-soft);
+      border-color: rgba(87, 226, 194, 0.2);
+      color: #b4fff0;
+    }
+
+    .feedback.error {
+      background: var(--danger-soft);
+      border-color: rgba(180, 64, 57, 0.18);
+      color: #ffd5de;
+    }
+
+    .feedback strong {
+      color: inherit;
+    }
+
+    .feedback small {
+      color: inherit;
+      opacity: 0.85;
+      font-size: 0.95rem;
+    }
+
+    .results-layout {
+      gap: 24px;
+      align-content: start;
+      min-height: 700px;
+    }
+
+    .results-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .result-card {
+      padding: 30px;
+      display: grid;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(10, 21, 39, 0.96), rgba(6, 13, 23, 0.98));
+    }
+
+    .result-card.highlight {
+      border-color: var(--line-strong);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px rgba(76, 174, 255, 0.18);
+    }
+
+    .result-card.tie {
+      border-color: rgba(135, 227, 255, 0.28);
+      box-shadow: 0 20px 38px rgba(135, 227, 255, 0.12);
+    }
+
+    .result-card .score-value {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+    }
+
+    .winner-panel {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(15, 36, 70, 0.92), rgba(8, 25, 47, 0.96));
+      border: 1px solid var(--line-strong);
+      display: grid;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .winner-panel h3 {
+      font-size: 1.5rem;
+    }
+
+    .winner-panel p {
+      color: var(--mocha);
+    }
+
+    .validation-error {
+      width: min(840px, 100%);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: rgba(26, 8, 16, 0.96);
+      border: 1px solid rgba(255, 126, 156, 0.18);
+      box-shadow: var(--shadow-md);
+      color: #ffd3dc;
+      display: grid;
+      gap: 18px;
+    }
+
+    .validation-error pre {
+      white-space: pre-wrap;
+      background: rgba(255, 126, 156, 0.08);
+      padding: 18px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      font-family: Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* ── Character Selection Screen ── */
+    .char-select-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      width: min(860px, 100%);
+    }
+
+    .char-screen-header {
+      text-align: center;
+    }
+
+    .char-screen-header h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--cloud);
+      margin: 0.25em 0 0.5em;
+    }
+
+    .char-screen-sub {
+      color: var(--mocha);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .char-select-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    .char-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 36px 28px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s, background 0.25s;
+    }
+
+    .char-card.sun {
+      border-color: rgba(255, 200, 80, 0.18);
+    }
+
+    .char-card.berry {
+      border-color: rgba(255, 126, 156, 0.18);
+    }
+
+    .char-card.claimed.sun {
+      border-color: rgba(255, 200, 80, 0.6);
+      box-shadow: 0 0 32px rgba(255, 200, 80, 0.2), var(--shadow-md);
+      background: rgba(255, 200, 80, 0.07);
+      transform: translateY(-3px);
+    }
+
+    .char-card.claimed.berry {
+      border-color: rgba(255, 126, 156, 0.6);
+      box-shadow: 0 0 32px rgba(255, 126, 156, 0.2), var(--shadow-md);
+      background: rgba(255, 126, 156, 0.07);
+      transform: translateY(-3px);
+    }
+
+    .char-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .char-card.claimed .char-emoji {
+      transform: scale(1.22);
+    }
+
+    .char-name {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .char-card.sun .char-name { color: var(--sun); }
+    .char-card.berry .char-name { color: var(--berry); }
+
+    .char-tagline {
+      font-size: 0.92rem;
+      color: var(--mocha);
+      line-height: 1.55;
+      min-height: 3em;
+      margin: 0;
+    }
+
+    .char-claim-btn {
+      width: 100%;
+      margin-top: 6px;
+      min-height: 52px;
+      font-size: 1rem;
+    }
+
+    .char-claimed-badge {
+      display: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .char-card.claimed .char-claimed-badge {
+      display: block;
+    }
+
+    .char-card.sun .char-claimed-badge {
+      background: rgba(255, 200, 80, 0.15);
+      color: var(--sun);
+    }
+
+    .char-card.berry .char-claimed-badge {
+      background: rgba(255, 126, 156, 0.15);
+      color: var(--berry);
+    }
+
+    .char-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: min(400px, 100%);
+    }
+
+    .char-actions .button {
+      width: 100%;
+      min-height: 52px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .screen {
+        padding: 28px;
+        min-height: auto;
+      }
+
+      .hero-layout,
+      .rules-grid,
+      .results-grid,
+      .score-grid,
+      .stats-grid,
+      .level-grid,
+      .spark-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px;
+      }
+
+      .app-shell::before {
+        inset: 10px;
+      }
+
+      .screen {
+        padding: 20px 16px;
+      }
+
+      .top-strip,
+      .progress-row,
+      .question-meta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+        min-height: 52px;
+      }
+
+      .hero-actions,
+      .badge-row,
+      .interstitial-meta {
+        width: 100%;
+      }
+
+      .player-chip,
+      .quiz-pill,
+      .stat-chip,
+      .button {
+        justify-content: center;
+      }
+
+      .question-text {
+        font-size: 1.2rem;
+      }
+
+      .option {
+        padding: 16px 14px;
+        min-height: 56px;
+      }
+
+      .char-select-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .char-card {
+        padding: 28px 20px 22px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .char-emoji {
+        font-size: 2.8rem;
+        width: 100%;
+      }
+
+      .char-tagline {
+        min-height: auto;
+        font-size: 0.88rem;
+      }
+
+      .modal-card {
+        max-height: 90dvh;
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .screen {
+        padding: 16px 12px;
+      }
+
+      .char-name {
+        font-size: 1.5rem;
+      }
+
+      .quiz-pill {
+        font-size: 0.78rem;
+        padding: 5px 10px;
+      }
+    }
+
+    /* ── Floating doodles ── */
+    .doodle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .doodle {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: doodle-float linear infinite;
+      user-select: none;
+    }
+    @keyframes doodle-float {
+      0%   { transform: translateY(100vh) rotate(0deg);  opacity: 0; }
+      8%   { opacity: 0.35; }
+      88%  { opacity: 0.35; }
+      100% { transform: translateY(-12vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── Modal overlay ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 18, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+    .modal-overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-xl);
+      padding: 48px 40px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-ring {
+      font-size: 3.2rem;
+      line-height: 1;
+    }
+    .modal-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mustard);
+    }
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--eggplant);
+      line-height: 1.25;
+    }
+    .modal-copy {
+      font-size: 0.95rem;
+      color: var(--mocha);
+      line-height: 1.6;
+    }
+    .modal-action {
+      margin-top: 8px;
+    }
+
+    /* ── Chemistry label ── */
+    .chemistry-label-text {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mustard);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── Couple awards ── */
+    .awards-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .award-chip {
+      background: var(--surface-3);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 130px;
+    }
+    .award-icon { font-size: 1.6rem; line-height: 1; }
+    .award-name { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mustard); }
+    .award-player { font-size: 0.8rem; color: var(--mocha); }
+
+    /* ── Screenshot-friendly result card ── */
+    .final-card {
+      background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .final-card-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mustard);
+      margin-bottom: 8px;
+    }
+    .final-card-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--eggplant);
+      margin-bottom: 20px;
+    }
+    .final-scores-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .final-score-pill {
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 22px;
+      min-width: 120px;
+    }
+    .final-score-pill.winner-pill { border-color: var(--mustard); }
+    .final-score-pill .pill-name { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .final-score-pill .pill-score { font-size: 1.8rem; font-weight: 900; color: var(--eggplant); line-height: 1.1; }
+    .final-score-pill .pill-pct { font-size: 0.78rem; color: var(--latte); }
+    .final-verdict { font-size: 1rem; font-weight: 700; color: var(--honey); margin-bottom: 6px; }
+    .final-note { font-size: 0.85rem; color: var(--latte); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <div class="doodle-layer" aria-hidden="true">
+      <span class="doodle" style="left:8%;animation-duration:14s;animation-delay:0s">♥</span>
+      <span class="doodle" style="left:20%;animation-duration:18s;animation-delay:3s">✦</span>
+      <span class="doodle" style="left:35%;animation-duration:12s;animation-delay:6s">☕</span>
+      <span class="doodle" style="left:52%;animation-duration:16s;animation-delay:1.5s">♥</span>
+      <span class="doodle" style="left:67%;animation-duration:20s;animation-delay:9s">✦</span>
+      <span class="doodle" style="left:80%;animation-duration:13s;animation-delay:4s">☕</span>
+      <span class="doodle" style="left:92%;animation-duration:17s;animation-delay:7s">♥</span>
+    </div>
+    <section class="screen active" id="startScreen">
+      <div class="hero-layout">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="eyebrow">Midnight blue couple quiz</span>
+            <h1>Who's the Biggest Friends Fan?</h1>
+            <p class="lead">A moodier, flirtier Friends showdown for Chakli and Cupcake. Every round builds a little more curiosity, a little more tension, and a lot more late-night competitive chemistry.</p>
+            <div class="badge-row">
+              <div class="player-chip sun"><span></span>Chakli</div>
+              <div class="player-chip berry"><span></span>Cupcake</div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="mini-card">
+              <strong id="heroQuestionCount">100</strong>
+              <span>Unique questions</span>
+            </article>
+            <article class="mini-card">
+              <strong id="heroLevelCount">3</strong>
+              <span>Difficulty levels</span>
+            </article>
+            <article class="mini-card">
+              <strong>2</strong>
+              <span>Players</span>
+            </article>
+          </div>
+
+          <div class="hero-actions">
+            <button class="button primary" id="showRulesButton">Start the midnight duel</button>
+            <button class="button secondary" id="skipToRulesButton">Preview the vibe</button>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Tonight's vibe</h3>
+          <p>Both players answer the same 100-question set in the same order for a fair matchup. Each correct answer adds a point, boosts the energy, and pushes the chemistry meter a little higher.</p>
+
+          <div class="level-grid">
+            <article class="level-pill easy">
+              <strong>Easy</strong>
+              <span id="easyCountLabel">35 questions</span>
+            </article>
+            <article class="level-pill normal">
+              <strong>Normal</strong>
+              <span id="normalCountLabel">35 questions</span>
+            </article>
+            <article class="level-pill hard">
+              <strong>Hard</strong>
+              <span id="hardCountLabel">30 questions</span>
+            </article>
+          </div>
+
+          <div class="panel">
+            <h3>Why this one feels electric</h3>
+            <ul class="rules-list">
+              <li><strong>1</strong><p>Chakli goes first, then Cupcake gets the exact same question path.</p></li>
+              <li><strong>2</strong><p>Every answer triggers instant feedback, a streak update, and a curiosity shift.</p></li>
+              <li><strong>3</strong><p>The final screen compares scores, percentages, and who owned the room.</p></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen" id="rulesScreen">
+      <div class="rules-layout">
+        <div class="stack">
+          <span class="eyebrow">Before the late-night sparks</span>
+          <h2>How to play</h2>
+          <p>The game keeps the suspense clean. One player finishes the full set first, then the second player takes the exact same route through Easy, Normal, and Hard.</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="panel">
+            <h3>Core rules</h3>
+            <ul class="rules-list">
+              <li><strong>A</strong><p>Chakli answers first. Cupcake answers second.</p></li>
+              <li><strong>B</strong><p>There are 100 questions total: 35 Easy, 35 Normal, and 30 Hard.</p></li>
+              <li><strong>C</strong><p>Every correct answer scores 1 point. Wrong answers score 0.</p></li>
+              <li><strong>D</strong><p>Answers lock instantly, show feedback, update the chemistry panel, then advance automatically.</p></li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h3>Best way to play</h3>
+            <ul class="rules-list">
+              <li><strong>1</strong><p>The waiting player should look away and keep the mystery intact.</p></li>
+              <li><strong>2</strong><p>Use the level intros as your handoff beats between rounds.</p></li>
+              <li><strong>3</strong><p>Watch the chemistry meter and streak tracker shift with every answer.</p></li>
+              <li><strong>4</strong><p>If the scores match, the game turns the finish into a shared photo-finish moment.</p></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="hero-actions">
+          <button class="button primary" id="beginQuizButton">Chakli takes the first move</button>
+          <button class="button secondary" id="backToStartButton">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="characterScreen">
+      <div class="char-select-layout">
+        <div class="char-screen-header">
+          <span class="eyebrow">Before we begin</span>
+          <h2>Who's playing who tonight?</h2>
+          <p class="char-screen-sub">Each player taps their character to claim it. Both need to claim before we can start the vibe.</p>
+        </div>
+
+        <div class="char-select-grid">
+          <div class="char-card sun" id="charCard0">
+            <div class="char-emoji">🌻</div>
+            <div class="char-name">Chakli</div>
+            <p class="char-tagline">The quiz host. The tease. The one who started this whole thing.</p>
+            <button class="button primary char-claim-btn" id="charClaimBtn0">I'm Chakli</button>
+            <div class="char-claimed-badge" id="charClaimedBadge0">✓ Claimed!</div>
+          </div>
+
+          <div class="char-card berry" id="charCard1">
+            <div class="char-emoji">🧁</div>
+            <div class="char-name">Cupcake</div>
+            <p class="char-tagline">Sweet on the outside. Dangerously accurate on the inside.</p>
+            <button class="button secondary char-claim-btn" id="charClaimBtn1">I'm Cupcake</button>
+            <div class="char-claimed-badge" id="charClaimedBadge1">✓ Claimed!</div>
+          </div>
+        </div>
+
+        <div class="char-actions">
+          <button class="button highlight" id="letsGoButton" disabled>Claim both characters first ↑</button>
+          <button class="button secondary" id="charBackButton">Back to rules</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="interstitialScreen">
+      <div class="interstitial-layout">
+        <div class="interstitial-card">
+          <div class="interstitial-ring" id="interstitialRing">Easy</div>
+          <span class="eyebrow" id="interstitialEyebrow">Round intro</span>
+          <h2 id="interstitialTitle">Get ready</h2>
+          <p id="interstitialCopy">The next stretch of questions is about to begin.</p>
+          <div class="interstitial-meta" id="interstitialMeta"></div>
+          <button class="button highlight" id="interstitialActionButton">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="quizScreen">
+      <div class="quiz-layout">
+        <div class="top-strip">
+          <div class="badge-row">
+            <div class="quiz-pill player sun" id="currentPlayerPill">Chakli's turn</div>
+            <div class="quiz-pill" id="currentLevelPill">Easy</div>
+            <div class="quiz-pill" id="currentQuestionPill">Question 1 of 100</div>
+          </div>
+          <div class="quiz-pill" id="levelQuestionPill">Easy 1 of 35</div>
+        </div>
+
+        <div class="score-grid">
+          <article class="score-card sun active" id="scoreCard0">
+            <div class="score-name">Chakli</div>
+            <div class="score-value" id="scoreValue0">0</div>
+            <div class="score-meta" id="scoreMeta0">Current run</div>
+          </article>
+          <article class="score-card berry" id="scoreCard1">
+            <div class="score-name">Cupcake</div>
+            <div class="score-value" id="scoreValue1">0</div>
+            <div class="score-meta" id="scoreMeta1">Waiting for turn</div>
+          </article>
+        </div>
+
+        <section class="progress-panel">
+          <div class="progress-row">
+            <strong id="progressTitle">Progress through this player run</strong>
+            <span id="progressSummary">0 of 100 answered</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </section>
+
+        <section class="spark-panel">
+          <article class="spark-card">
+            <span class="spark-label">Chemistry meter</span>
+            <strong class="spark-value" id="chemistryPercent">0%</strong>
+            <div class="mini-meter">
+              <div class="mini-meter-fill" id="chemistryFill"></div>
+            </div>
+            <span class="chemistry-label-text" id="chemistryLabel">Just Friends</span>
+            <p>Built from accuracy, rhythm, and a little bit of swagger.</p>
+          </article>
+          <article class="spark-card">
+            <span class="spark-label">Hot streak</span>
+            <strong class="spark-value" id="streakValue">0</strong>
+            <p id="streakCopy">One sharp answer can change the mood quickly.</p>
+          </article>
+          <article class="spark-card">
+            <span class="spark-label">Curiosity note</span>
+            <p id="curiosityLine">Midnight blue lights, one question on screen, and a little competitive tension.</p>
+          </article>
+        </section>
+
+        <article class="question-card">
+          <div class="question-meta">
+            <span id="questionMetaLevel">Easy round</span>
+            <span id="questionMetaNumber">Question 1</span>
+          </div>
+          <h2 class="question-text" id="questionText">Question text</h2>
+          <div class="options" id="optionsContainer"></div>
+          <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="results-layout">
+        <div class="final-card" id="finalCard">
+          <div class="final-card-header">
+            <div class="final-card-title">Chakli &amp; Cupcake<br><small>Friends Quiz · Midnight Edition</small></div>
+          </div>
+          <div class="final-scores-row" id="finalScoresRow"></div>
+          <div class="final-verdict" id="finalVerdict"></div>
+          <div class="final-note" id="finalNote"></div>
+          <div class="awards-section" id="awardsSection"></div>
+        </div>
+        <div class="hero-actions">
+          <button class="button primary" id="screenshotButton">📸 Save this moment</button>
+          <button class="button primary" id="playAgainButton">Play again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Penalty Modal -->
+  <div class="modal-overlay" id="penaltyModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-ring">💌</div>
+      <span class="modal-eyebrow">Sweet penalty</span>
+      <h2 class="modal-title" id="penaltyTitle">Three misses in a row!</h2>
+      <p class="modal-copy" id="penaltyCopy">You know what that means...</p>
+      <button class="modal-action" id="penaltyDismiss">Done ✓</button>
+    </div>
+  </div>
+
+  <!-- Mini-Challenge Modal -->
+  <div class="modal-overlay" id="challengeModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-ring">🌙</div>
+      <span class="modal-eyebrow" id="challengeEyebrow">Level up challenge</span>
+      <h2 class="modal-title" id="challengeTitle">Round challenge</h2>
+      <p class="modal-copy" id="challengeCopy">Complete this before the next round starts.</p>
+      <button class="modal-action" id="challengeDismiss">We did it 💫</button>
+    </div>
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+      { id: 1, level: "easy", question: "What is the name of the coffee shop where the gang usually hangs out?", options: ["Central Perk", "Java Junction", "City Roast"], correctAnswerIndex: 0, explanation: "Central Perk is the group's favorite coffeehouse and their main meetup spot." },
+      { id: 2, level: "easy", question: "Which friend is known for saying 'How you doin''?", options: ["Joey", "Chandler", "Ross"], correctAnswerIndex: 0, explanation: "Joey Tribbiani turns that line into his signature catchphrase." },
+      { id: 3, level: "easy", question: "What is Ross Geller's profession?", options: ["Paleontologist", "Chef", "Architect"], correctAnswerIndex: 0, explanation: "Ross builds his career around dinosaurs, museums, and later teaching." },
+      { id: 4, level: "easy", question: "Monica and Ross are what to each other?", options: ["Cousins", "Neighbors", "Siblings"], correctAnswerIndex: 2, explanation: "They are brother and sister in the Geller family." },
+      { id: 5, level: "easy", question: "What is Phoebe's most famous original song?", options: ["Smelly Cat", "Sticky Shoes", "Little Black Curly Hair"], correctAnswerIndex: 0, explanation: "'Smelly Cat' becomes Phoebe's most recognizable song in the series." },
+      { id: 6, level: "easy", question: "What is Monica's main profession for most of the show?", options: ["Chef", "Lawyer", "Designer"], correctAnswerIndex: 0, explanation: "Monica works as a chef and is deeply competitive about food and hospitality." },
+      { id: 7, level: "easy", question: "What is Joey's best-known soap opera role?", options: ["Dr. Leonard Green", "Dr. Drake Ramoray", "Dr. Paul Stevens"], correctAnswerIndex: 1, explanation: "Joey becomes famous on Days of Our Lives as Dr. Drake Ramoray." },
+      { id: 8, level: "easy", question: "What is Rachel's last name?", options: ["Green", "Bing", "Buffay"], correctAnswerIndex: 0, explanation: "Rachel's full name is Rachel Green." },
+      { id: 9, level: "easy", question: "In which city is Friends set?", options: ["Boston", "New York City", "Chicago"], correctAnswerIndex: 1, explanation: "The story takes place in New York City, mostly around Manhattan." },
+      { id: 10, level: "easy", question: "How many seasons does Friends have?", options: ["8", "10", "12"], correctAnswerIndex: 1, explanation: "Friends ran for 10 seasons from 1994 to 2004." },
+      { id: 11, level: "easy", question: "What color is Monica's apartment door?", options: ["Purple", "Blue", "Yellow"], correctAnswerIndex: 0, explanation: "Monica's purple door becomes one of the show's most recognizable visual details." },
+      { id: 12, level: "easy", question: "What is the name of Phoebe's twin sister?", options: ["Amy", "Ursula", "Erica"], correctAnswerIndex: 1, explanation: "Phoebe's twin is Ursula Buffay." },
+      { id: 13, level: "easy", question: "What do Ross and Rachel name their daughter?", options: ["Emma", "Ella", "Emily"], correctAnswerIndex: 0, explanation: "Ross and Rachel name their daughter Emma." },
+      { id: 14, level: "easy", question: "What is the name of Ross and Carol's son?", options: ["Ben", "Jack", "Ethan"], correctAnswerIndex: 0, explanation: "Ben Geller is Ross and Carol's son." },
+      { id: 15, level: "easy", question: "What is Joey's stuffed penguin called?", options: ["Hugsy", "Waddles", "Mr. Flippers"], correctAnswerIndex: 0, explanation: "Hugsy is Joey's beloved bedtime penguin." },
+      { id: 16, level: "easy", question: "What kind of animal is Marcel?", options: ["Capuchin monkey", "Ferret", "Parrot"], correctAnswerIndex: 0, explanation: "Marcel is Ross's capuchin monkey." },
+      { id: 17, level: "easy", question: "Barry, Rachel's ex-fiance, works as what kind of doctor?", options: ["Dermatologist", "Orthodontist", "Pediatrician"], correctAnswerIndex: 1, explanation: "Barry Farber is an orthodontist." },
+      { id: 18, level: "easy", question: "What is Gunther's job at Central Perk?", options: ["Manager", "Chef", "Doorman"], correctAnswerIndex: 0, explanation: "Gunther manages Central Perk and spends plenty of time pining for Rachel." },
+      { id: 19, level: "easy", question: "At his wedding to Emily, whose name does Ross accidentally say?", options: ["Monica", "Rachel", "Carol"], correctAnswerIndex: 1, explanation: "Ross accidentally says Rachel's name at the altar." },
+      { id: 20, level: "easy", question: "Which description matches Chandler's mysterious office job?", options: ["Statistical analysis and data reconfiguration", "Museum acquisitions", "Fashion buying"], correctAnswerIndex: 0, explanation: "Chandler's corporate job is famously hard for the rest of the group to describe." },
+      { id: 21, level: "easy", question: "What is Phoebe's main day job?", options: ["Masseuse", "Teacher", "Accountant"], correctAnswerIndex: 0, explanation: "Phoebe works professionally as a masseuse." },
+      { id: 22, level: "easy", question: "What is Rachel's first job after leaving Barry at the altar?", options: ["Museum guide", "Central Perk waitress", "Fashion assistant"], correctAnswerIndex: 1, explanation: "Rachel starts over by working as a waitress at Central Perk." },
+      { id: 23, level: "easy", question: "What do Monica and Chandler adopt by the end of the series?", options: ["Twin babies", "A puppy", "A single baby girl"], correctAnswerIndex: 0, explanation: "Monica and Chandler adopt twins, Jack and Erica." },
+      { id: 24, level: "easy", question: "Who officiates Monica and Chandler's wedding?", options: ["Ross", "Joey", "Richard"], correctAnswerIndex: 1, explanation: "Joey officiates the ceremony in his own very Joey way." },
+      { id: 25, level: "easy", question: "Who does Phoebe marry?", options: ["David", "Tag", "Mike"], correctAnswerIndex: 2, explanation: "Phoebe marries Mike Hannigan." },
+      { id: 26, level: "easy", question: "According to Joey, what does he not share?", options: ["Food", "Money", "Taxi rides"], correctAnswerIndex: 0, explanation: "Joey makes it very clear that he does not share food." },
+      { id: 27, level: "easy", question: "Rachel builds her later career in which industry?", options: ["Publishing", "Fashion", "Real estate"], correctAnswerIndex: 1, explanation: "Rachel eventually finds her footing in the fashion world." },
+      { id: 28, level: "easy", question: "Which instrument does Ross play badly?", options: ["Bagpipes", "Trumpet", "Violin"], correctAnswerIndex: 0, explanation: "Ross's bagpipe performance is unforgettable for all the wrong reasons." },
+      { id: 29, level: "easy", question: "Besides a duck, what other bird do Joey and Chandler keep as a pet?", options: ["Crow", "Chick", "Parrot"], correctAnswerIndex: 1, explanation: "The chick and the duck become iconic apartment pets." },
+      { id: 30, level: "easy", question: "What apartment number is Monica's apartment known as later in the series?", options: ["12", "20", "19"], correctAnswerIndex: 1, explanation: "Monica's apartment is shown as number 20 after the numbering adjustment." },
+      { id: 31, level: "easy", question: "Which band performs the Friends theme song?", options: ["The Rembrandts", "R.E.M.", "The Cranberries"], correctAnswerIndex: 0, explanation: "The Rembrandts perform 'I'll Be There for You.'" },
+      { id: 32, level: "easy", question: "What is the name of Ross's second wife?", options: ["Emily", "Julie", "Susan"], correctAnswerIndex: 0, explanation: "Ross marries Emily Waltham in London." },
+      { id: 33, level: "easy", question: "Who moves into Monica's apartment in the pilot?", options: ["Phoebe", "Rachel", "Janice"], correctAnswerIndex: 1, explanation: "Rachel becomes Monica's roommate at the very start of the series." },
+      { id: 34, level: "easy", question: "What is Chandler's last name?", options: ["Bing", "Burke", "Buffay"], correctAnswerIndex: 0, explanation: "Chandler's full name is Chandler Bing." },
+      { id: 35, level: "easy", question: "What color is the big couch at Central Perk?", options: ["Orange", "Green", "Brown"], correctAnswerIndex: 0, explanation: "The orange couch is one of the show's signature set pieces." },
+
+      { id: 36, level: "normal", question: "Monica and Rachel lose their apartment in what kind of contest?", options: ["Trivia game", "Poker game", "Dance-off"], correctAnswerIndex: 0, explanation: "They lose the apartment to Joey and Chandler during a trivia bet." },
+      { id: 37, level: "normal", question: "What is the name of Joey's longtime agent?", options: ["Estelle Leonard", "Celia Forman", "Nora Tyler"], correctAnswerIndex: 0, explanation: "Estelle Leonard is Joey's chain-smoking, loyal agent." },
+      { id: 38, level: "normal", question: "To which city is Chandler relocated for work?", options: ["Tulsa", "Dallas", "Phoenix"], correctAnswerIndex: 0, explanation: "Chandler is relocated to Tulsa before changing careers." },
+      { id: 39, level: "normal", question: "What is the name of Ross's leftover Thanksgiving sandwich?", options: ["The Moist Maker", "The Gobbler Stack", "The Geller Special"], correctAnswerIndex: 0, explanation: "Ross's Moist Maker sandwich becomes a legendary meltdown trigger." },
+      { id: 40, level: "normal", question: "Which university did Ross and Chandler attend together?", options: ["Columbia", "NYU", "Princeton"], correctAnswerIndex: 0, explanation: "Ross and Chandler were college roommates at Columbia." },
+      { id: 41, level: "normal", question: "Rachel later works for which major fashion label?", options: ["Ralph Lauren", "Armani", "Versace"], correctAnswerIndex: 0, explanation: "Rachel spends much of the later series working at Ralph Lauren." },
+      { id: 42, level: "normal", question: "What is Richard Burke's profession?", options: ["Ophthalmologist", "Cardiologist", "Plastic surgeon"], correctAnswerIndex: 0, explanation: "Richard Burke is an eye doctor." },
+      { id: 43, level: "normal", question: "What is the name of Carol's partner?", options: ["Susan", "Emily", "Kathy"], correctAnswerIndex: 0, explanation: "Carol leaves Ross for Susan." },
+      { id: 44, level: "normal", question: "What is the name of Phoebe's biological mother?", options: ["Phoebe Abbott", "Lily Buffay", "Frances Buffay"], correctAnswerIndex: 0, explanation: "Phoebe Abbott is Phoebe's birth mother." },
+      { id: 45, level: "normal", question: "Who becomes Joey's roommate after Chandler moves out?", options: ["Janine", "Kate", "Kathy"], correctAnswerIndex: 0, explanation: "Janine briefly moves in with Joey." },
+      { id: 46, level: "normal", question: "In which season do Monica and Chandler get married?", options: ["Season 6", "Season 7", "Season 8"], correctAnswerIndex: 1, explanation: "Their wedding takes place at the end of season 7." },
+      { id: 47, level: "normal", question: "What is the name of the student Ross dates?", options: ["Elizabeth", "Jill", "Molly"], correctAnswerIndex: 0, explanation: "Ross dates Elizabeth Stevens while teaching at NYU." },
+      { id: 48, level: "normal", question: "What is the name of Joey and Chandler's made-up game show?", options: ["Bamboozled", "Brain Drain", "Mind Melt"], correctAnswerIndex: 0, explanation: "Bamboozled is the absurd quiz show Chandler invents while helping Joey prepare." },
+      { id: 49, level: "normal", question: "What joke legal name does Phoebe choose for herself?", options: ["Princess Consuela Bananahammock", "Lady Regina Sparkle", "Queen Phoebe Buffay"], correctAnswerIndex: 0, explanation: "Phoebe legally changes her name to Princess Consuela Bananahammock." },
+      { id: 50, level: "normal", question: "What is the name of Rachel's younger sister who appears on the show?", options: ["Jill", "Amy", "Mindy"], correctAnswerIndex: 0, explanation: "Jill Green is Rachel's spoiled younger sister." },
+      { id: 51, level: "normal", question: "At which university does Ross teach?", options: ["NYU", "Columbia", "Fordham"], correctAnswerIndex: 0, explanation: "Ross becomes a professor at New York University." },
+      { id: 52, level: "normal", question: "What is Mr. Treeger's job in the building?", options: ["Superintendent", "Doorman", "Elevator operator"], correctAnswerIndex: 0, explanation: "Mr. Treeger is the building superintendent." },
+      { id: 53, level: "normal", question: "What is the name of Rachel's younger assistant she dates?", options: ["Tag", "Gavin", "Mark"], correctAnswerIndex: 0, explanation: "Rachel dates her assistant Tag Jones." },
+      { id: 54, level: "normal", question: "Why does Chandler spend Thanksgiving in a box?", options: ["He forgot Monica's dinner", "He kissed Kathy", "He lost a bet"], correctAnswerIndex: 1, explanation: "Chandler agrees to the punishment after kissing Joey's girlfriend Kathy." },
+      { id: 55, level: "normal", question: "What new career does Chandler move into?", options: ["Advertising", "Law", "Publishing"], correctAnswerIndex: 0, explanation: "Chandler leaves data processing to work in advertising." },
+      { id: 56, level: "normal", question: "What job does Joey briefly work in Las Vegas?", options: ["Gladiator greeter", "Blackjack dealer", "Bellhop"], correctAnswerIndex: 0, explanation: "Joey ends up working as a Roman-style gladiator greeter at Caesar's Palace." },
+      { id: 57, level: "normal", question: "What holiday character does Ross invent for Ben?", options: ["Holiday Armadillo", "Santa Turtle", "Hanukkah Beaver"], correctAnswerIndex: 0, explanation: "Ross creates the Holiday Armadillo to teach Ben about Hanukkah." },
+      { id: 58, level: "normal", question: "What is the name of the birth mother of Monica and Chandler's twins?", options: ["Erica", "Alice", "Molly"], correctAnswerIndex: 0, explanation: "Erica is the birth mother who places the twins with Monica and Chandler." },
+      { id: 59, level: "normal", question: "What is Mike's last name?", options: ["Hannigan", "Bing", "Burke"], correctAnswerIndex: 0, explanation: "Phoebe marries Mike Hannigan." },
+      { id: 60, level: "normal", question: "What instrument does Mike play?", options: ["Piano", "Drums", "Violin"], correctAnswerIndex: 0, explanation: "Mike is a talented pianist." },
+      { id: 61, level: "normal", question: "Which dessert do Rachel and Chandler keep eating after it falls in the hallway?", options: ["Cheesecake", "Brownie", "Trifle"], correctAnswerIndex: 0, explanation: "They cannot resist the stolen cheesecake even after it lands on the floor." },
+      { id: 62, level: "normal", question: "From which state does Erica come?", options: ["Ohio", "Indiana", "Kansas"], correctAnswerIndex: 0, explanation: "Erica is from Ohio." },
+      { id: 63, level: "normal", question: "In which city do Ross and Rachel drunkenly get married?", options: ["Las Vegas", "Atlantic City", "Los Angeles"], correctAnswerIndex: 0, explanation: "Ross and Rachel get married during a wild night in Las Vegas." },
+      { id: 64, level: "normal", question: "Which friend ends up with a very uneven spray tan?", options: ["Ross", "Joey", "Chandler"], correctAnswerIndex: 0, explanation: "Ross miscounts in the booth and gets a famously bad spray tan." },
+      { id: 65, level: "normal", question: "What piece of furniture is Ross trying to move when he keeps yelling 'Pivot!'?", options: ["Couch", "Dining table", "Bookcase"], correctAnswerIndex: 0, explanation: "Ross, Rachel, and Chandler attempt to move a couch up the stairs." },
+      { id: 66, level: "normal", question: "Which neighbor is known only by a nickname from across the street?", options: ["Ugly Naked Guy", "Treeger", "Mr. Heckles"], correctAnswerIndex: 0, explanation: "The friends refer to their across-the-way neighbor as Ugly Naked Guy." },
+      { id: 67, level: "normal", question: "What is Chandler's mother's name?", options: ["Nora Bing", "Judy Bing", "Sandra Bing"], correctAnswerIndex: 0, explanation: "Nora Bing is Chandler's glamorous novelist mother." },
+      { id: 68, level: "normal", question: "What is Joey's character name in the show Mac and C.H.E.E.S.E.?", options: ["Mac Macaveli", "Tom Titan", "Rick Razor"], correctAnswerIndex: 0, explanation: "Joey plays detective Mac Macaveli." },
+      { id: 69, level: "normal", question: "Which recurring character has a long-running crush on Rachel?", options: ["Gunther", "Richard", "Treeger"], correctAnswerIndex: 0, explanation: "Gunther quietly crushes on Rachel for years." },
+      { id: 70, level: "normal", question: "What are Monica and Chandler's twins named?", options: ["Jack and Erica", "Ben and Emma", "Jack and Judy"], correctAnswerIndex: 0, explanation: "They name the twins Jack and Erica." },
+
+      { id: 71, level: "hard", question: "What is Chandler's father's stage name?", options: ["Helena Handbasket", "Vivian Velvet", "Nora Night"], correctAnswerIndex: 0, explanation: "Chandler's father performs under the stage name Helena Handbasket." },
+      { id: 72, level: "hard", question: "What trivia question finally costs Monica and Rachel their apartment?", options: ["What is Chandler Bing's job?", "What is Joey's middle name?", "What was Ross's first dinosaur?"], correctAnswerIndex: 0, explanation: "They lose because they cannot answer what Chandler's job is." },
+      { id: 73, level: "hard", question: "Which of Phoebe's triplets is named after Chandler?", options: ["Leslie", "Chandler", "Frank Jr. Jr."], correctAnswerIndex: 1, explanation: "One of the triplets is named Chandler after Phoebe's close friend." },
+      { id: 74, level: "hard", question: "Who was Chandler's roommate before Joey?", options: ["Kip", "Gary", "Tom"], correctAnswerIndex: 0, explanation: "Before Joey, Chandler's roommate was Kip." },
+      { id: 75, level: "hard", question: "What was the name of Ross and Monica's childhood dog?", options: ["Chi-Chi", "Buttons", "Rusty"], correctAnswerIndex: 0, explanation: "The Gellers had a dog named Chi-Chi." },
+      { id: 76, level: "hard", question: "What dessert does Rachel accidentally combine with savory ingredients at Thanksgiving?", options: ["English trifle", "Apple crumble", "Custard tart"], correctAnswerIndex: 0, explanation: "Rachel's cookbook pages stick together and she makes an English trifle with a meat layer." },
+      { id: 77, level: "hard", question: "What is the name of the male nanny Ross and Rachel hire?", options: ["Sandy", "David", "Ethan"], correctAnswerIndex: 0, explanation: "Freddie Prinze Jr. plays Sandy, the kind and competent nanny." },
+      { id: 78, level: "hard", question: "Which episode title is the one where everyone learns about Monica and Chandler?", options: ["The One Where Everybody Finds Out", "The One With the Morning After", "The One in Vegas"], correctAnswerIndex: 0, explanation: "Phoebe and the others discover the secret in 'The One Where Everybody Finds Out.'" },
+      { id: 79, level: "hard", question: "What fake name does Joey often use when flirting?", options: ["Ken Adams", "Nick Parker", "Ben Stone"], correctAnswerIndex: 0, explanation: "Joey repeatedly uses the name Ken Adams as a fake identity." },
+      { id: 80, level: "hard", question: "What is Chandler's mother famous for writing?", options: ["Romance novels", "Mystery thrillers", "Cooking books"], correctAnswerIndex: 0, explanation: "Nora Bing is a successful romance novelist." },
+      { id: 81, level: "hard", question: "When Phoebe mugged Ross years earlier, what did she steal?", options: ["His watch", "His Science Boy comic", "His lunch money"], correctAnswerIndex: 1, explanation: "Phoebe later realizes the boy she mugged was Ross, and she took his Science Boy comic." },
+      { id: 82, level: "hard", question: "Whom was Monica actually trying to find in London before she ended up with Chandler?", options: ["Ross", "Joey", "Richard"], correctAnswerIndex: 1, explanation: "Monica had originally gone looking for Joey when she and Chandler first hooked up." },
+      { id: 83, level: "hard", question: "What mixture does Ross create while trying to pull his leather pants back on?", options: ["Soap and water paste", "Lotion and powder paste", "Oil and flour paste"], correctAnswerIndex: 1, explanation: "Ross mixes lotion and powder together and makes things much worse." },
+      { id: 84, level: "hard", question: "What secret does Monica's apartment hide that proves she is not perfectly tidy?", options: ["A hidden freezer room", "A messy closet", "A broken spare bathroom"], correctAnswerIndex: 1, explanation: "Monica secretly keeps one extremely messy closet." },
+      { id: 85, level: "hard", question: "Which neighbor constantly complains and says the gang is too noisy?", options: ["Mr. Heckles", "Mr. Treeger", "Gunther"], correctAnswerIndex: 0, explanation: "Mr. Heckles is the cranky downstairs neighbor." },
+      { id: 86, level: "hard", question: "Which scientist almost ends up with Phoebe before she marries Mike?", options: ["David", "Roger", "Tag"], correctAnswerIndex: 0, explanation: "David the scientist returns, but Phoebe ultimately chooses Mike." },
+      { id: 87, level: "hard", question: "What fake job title does Rachel invent for Chandler during the apartment quiz?", options: ["Transponster", "Data whisperer", "Systems czar"], correctAnswerIndex: 0, explanation: "Rachel blurts out 'He's a transponster!' even though that is not his job." },
+      { id: 88, level: "hard", question: "Who was Monica's 'midnight mystery kisser' at the college party?", options: ["Chandler", "Ross", "Richard"], correctAnswerIndex: 1, explanation: "Monica later realizes it was Ross she kissed in the dark by mistake." },
+      { id: 89, level: "hard", question: "What is the name of Monica's wealthy boyfriend who trains for ultimate fighting?", options: ["Pete Becker", "Paul Stevens", "Eddie Menuek"], correctAnswerIndex: 0, explanation: "Pete Becker is Monica's millionaire boyfriend." },
+      { id: 90, level: "hard", question: "What is the name of Rachel's hairless cat?", options: ["Mrs. Whiskerson", "Princess Fluff", "Sphinxie"], correctAnswerIndex: 0, explanation: "Rachel briefly owns a hairless cat named Mrs. Whiskerson." },
+      { id: 91, level: "hard", question: "Joey buys only one encyclopedia volume. Which letter is it?", options: ["V", "J", "Q"], correctAnswerIndex: 0, explanation: "Joey buys the V volume and becomes very attached to it." },
+      { id: 92, level: "hard", question: "What mistaken name appears on Chandler's TV Guide?", options: ["Mr. Chandler Bean", "Miss Chanandler Bong", "Chan Bing"], correctAnswerIndex: 1, explanation: "The TV Guide famously arrives addressed to Miss Chanandler Bong." },
+      { id: 93, level: "hard", question: "What is the name Phoebe keeps mentioning for her mysterious roommate?", options: ["Denise", "Lydia", "Carol"], correctAnswerIndex: 0, explanation: "Phoebe swears Denise is her roommate even though nobody ever seems to meet her." },
+      { id: 94, level: "hard", question: "What is the name of Phoebe's police officer boyfriend?", options: ["Gary", "Tommy", "Bobby"], correctAnswerIndex: 0, explanation: "Phoebe dates police officer Gary before their relationship abruptly ends." },
+      { id: 95, level: "hard", question: "Which friend becomes obsessed with naming all 50 U.S. states?", options: ["Ross", "Monica", "Chandler"], correctAnswerIndex: 0, explanation: "Ross gets intensely competitive about naming all 50 states." },
+      { id: 96, level: "hard", question: "Which country does Chandler pretend to move to so he can avoid Janice?", options: ["Yemen", "Qatar", "Jordan"], correctAnswerIndex: 0, explanation: "Chandler goes comically far with the lie that he is moving to Yemen." },
+      { id: 97, level: "hard", question: "Who first suggests the baby name Emma to Ross and Rachel?", options: ["Monica", "Phoebe", "Joey"], correctAnswerIndex: 0, explanation: "Monica had planned to use Emma herself but gives the name to Rachel." },
+      { id: 98, level: "hard", question: "What is the name of Joey's childhood imaginary friend?", options: ["Maurice", "Harold", "Buster"], correctAnswerIndex: 0, explanation: "Joey mentions an imaginary friend named Maurice from his childhood." },
+      { id: 99, level: "hard", question: "In a Thanksgiving flashback, Monica accidentally cuts off part of Chandler's what?", options: ["Finger", "Toe", "Ear"], correctAnswerIndex: 1, explanation: "Monica accidentally cuts off part of Chandler's toe during the flashback." },
+      { id: 100, level: "hard", question: "What is the name of the obsessed fan who kidnaps Joey because she thinks he is Dr. Drake Ramoray?", options: ["Erica Ford", "Kathy Shore", "Nina West"], correctAnswerIndex: 0, explanation: "Brooke Shields plays Erica Ford, a fan who believes Joey really is Dr. Drake Ramoray." }
+    ];
+
+    const PLAYERS = [
+      { name: "Chakli", accentClass: "sun" },
+      { name: "Cupcake", accentClass: "berry" }
+    ];
+
+    const LEVEL_SPARK_LINES = {
+      easy: [
+        "Soft open. Easy points look even better under blue lights.",
+        "Warm-up round. One confident answer and the room changes.",
+        "Cute on paper, dangerous if you start getting cocky.",
+        "This is the teasing stage. Feel out the rhythm before the questions bite back."
+      ],
+      normal: [
+        "Now the quiz gets nosy, and that is where the fun starts.",
+        "Normal mode is where charm stops helping and memory has to show up.",
+        "This round likes details, and details love exposing fake confidence.",
+        "The tension usually gets better right here in the middle stretch."
+      ],
+      hard: [
+        "Now we are in dangerous territory. This is sharp-eye-contact trivia.",
+        "Hard mode is where tiny episode details become flirting fuel or heartbreak.",
+        "This round wants precision, nerve, and zero panic.",
+        "Deep-cut Friends facts, midnight-blue pressure, and no easy escapes."
+      ]
+    };
+
+    const CORRECT_SPARK_LINES = [
+      "Okay Cupcake, did you teach them that? ♥",
+      "Sharp memory, sharper smile. That's the one.",
+      "Chakli is beaming at that answer right now.",
+      "Confident and correct. Very suspicious. Very cute.",
+      "That one had main-character energy all over it."
+    ];
+
+    const MISS_SPARK_LINES = [
+      "A miss. Cupcake is trying not to laugh. ☕",
+      "Not right, but still adorable honestly.",
+      "The tension survived. The point did not.",
+      "Chakli would've gotten that one — just saying.",
+      "One stumble. Still the cutest player in the room."
+    ];
+
+    const LEVELS = [
+      { key: "easy", label: "Easy", blurb: "Warm-up round with popular characters, iconic places, and basic Friends facts." },
+      { key: "normal", label: "Normal", blurb: "Mid-round trivia about jobs, side characters, relationships, and memorable episodes." },
+      { key: "hard", label: "Hard", blurb: "Deep-cut details, recurring jokes, episode moments, and sharp fan knowledge." }
+    ];
+
+    const EXPECTED_LEVEL_COUNTS = { easy: 35, normal: 35, hard: 30 };
+    const TOTAL_QUESTIONS = QUESTION_BANK.length;
+    const FEEDBACK_DELAY = 1450;
+
+    const state = {
+      currentPlayerIndex: 0,
+      currentLevelIndex: 0,
+      currentQuestionIndex: 0,
+      answeredCount: 0,
+      scores: [0, 0],
+      streaks: [0, 0],
+      bestStreaks: [0, 0],
+      consecutiveWrong: [0, 0],
+      locked: false,
+      advanceTimerId: null
+    };
+
+    let interstitialAction = null;
+    let questionBuckets = null;
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach((screen) => screen.classList.remove("active"));
+      byId(screenId).classList.add("active");
+    }
+
+    function validateQuestionBank(questions) {
+      const errors = [];
+      const seenIds = new Set();
+      const seenQuestions = new Set();
+      const levelCounts = { easy: 0, normal: 0, hard: 0 };
+
+      questions.forEach((question, index) => {
+        if (seenIds.has(question.id)) {
+          errors.push(`Duplicate id found: ${question.id}`);
+        }
+        seenIds.add(question.id);
+
+        const normalizedQuestion = String(question.question || "").trim().toLowerCase();
+        if (!normalizedQuestion) {
+          errors.push(`Question ${question.id || index + 1} is missing text.`);
+        } else if (seenQuestions.has(normalizedQuestion)) {
+          errors.push(`Duplicate question text found for id ${question.id}: ${question.question}`);
+        }
+        seenQuestions.add(normalizedQuestion);
+
+        if (!LEVELS.some((level) => level.key === question.level)) {
+          errors.push(`Question ${question.id} has invalid level '${question.level}'.`);
+        } else {
+          levelCounts[question.level] += 1;
+        }
+
+        if (!Array.isArray(question.options) || question.options.length !== 3) {
+          errors.push(`Question ${question.id} must have exactly 3 options.`);
+        } else {
+          const uniqueOptions = new Set(question.options.map((option) => String(option).trim().toLowerCase()));
+          if (uniqueOptions.size !== 3) {
+            errors.push(`Question ${question.id} contains duplicate options.`);
+          }
+        }
+
+        if (!Number.isInteger(question.correctAnswerIndex) || question.correctAnswerIndex < 0 || question.correctAnswerIndex > 2) {
+          errors.push(`Question ${question.id} must have one correct answer index between 0 and 2.`);
+        }
+      });
+
+      if (questions.length !== 100) {
+        errors.push(`Question bank must contain 100 questions but has ${questions.length}.`);
+      }
+
+      Object.entries(EXPECTED_LEVEL_COUNTS).forEach(([level, expectedCount]) => {
+        if (levelCounts[level] !== expectedCount) {
+          errors.push(`Level '${level}' must have ${expectedCount} questions but has ${levelCounts[level]}.`);
+        }
+      });
+
+      return { errors, levelCounts };
+    }
+
+    function buildQuestionBuckets() {
+      return LEVELS.reduce((buckets, level) => {
+        buckets[level.key] = QUESTION_BANK.filter((question) => question.level === level.key);
+        return buckets;
+      }, {});
+    }
+
+    function setHeroStats(levelCounts) {
+      byId("heroQuestionCount").textContent = String(TOTAL_QUESTIONS);
+      byId("heroLevelCount").textContent = String(LEVELS.length);
+      byId("easyCountLabel").textContent = `${levelCounts.easy} questions`;
+      byId("normalCountLabel").textContent = `${levelCounts.normal} questions`;
+      byId("hardCountLabel").textContent = `${levelCounts.hard} questions`;
+    }
+
+    function renderValidationError(errors) {
+      document.body.innerHTML = `
+        <main class="validation-error">
+          <h1>Question bank validation failed</h1>
+          <p>The quiz was not started because the question set did not pass the structural checks.</p>
+          <pre>${errors.map((error) => `- ${error}`).join("\n")}</pre>
+        </main>
+      `;
+    }
+
+    function resetPlayerProgress(playerIndex) {
+      state.currentPlayerIndex = playerIndex;
+      state.currentLevelIndex = 0;
+      state.currentQuestionIndex = 0;
+      state.answeredCount = 0;
+      state.streaks[playerIndex] = 0;
+      state.locked = false;
+      clearAdvanceTimer();
+    }
+
+    function clearAdvanceTimer() {
+      if (state.advanceTimerId) {
+        clearTimeout(state.advanceTimerId);
+        state.advanceTimerId = null;
+      }
+    }
+
+    function setInterstitial({ ring, eyebrow, title, copy, metaItems, actionLabel, action }) {
+      byId("interstitialRing").textContent = ring;
+      byId("interstitialEyebrow").textContent = eyebrow;
+      byId("interstitialTitle").textContent = title;
+      byId("interstitialCopy").textContent = copy;
+      byId("interstitialActionButton").textContent = actionLabel;
+
+      const meta = byId("interstitialMeta");
+      meta.innerHTML = "";
+      metaItems.forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "stat-chip";
+        chip.textContent = item;
+        meta.appendChild(chip);
+      });
+
+      interstitialAction = action;
+      showScreen("interstitialScreen");
+    }
+
+    function showPlayerIntro(playerIndex) {
+      const player = PLAYERS[playerIndex];
+      setInterstitial({
+        ring: player.name.slice(0, 3).toUpperCase(),
+        eyebrow: `Player ${playerIndex + 1}`,
+        title: playerIndex === 0
+          ? `${player.name}, make the first move.`
+          : `${player.name}, your turn to raise the temperature.`,
+        copy: playerIndex === 0
+          ? "You get the first full run through all three levels. Keep it cool, flirt with the right answers, and set the tone."
+          : `Chakli finished on ${state.scores[0]} out of ${TOTAL_QUESTIONS}. Now it is your chance to steal the scene.`,
+        metaItems: playerIndex === 0
+          ? ["100 questions", "3 levels", "Blue-lit chemistry meter"]
+          : [`Chakli: ${state.scores[0]}/${TOTAL_QUESTIONS}`, "Same question order", "Keep the mystery alive"],
+        actionLabel: "Start this turn",
+        action: () => showLevelIntro()
+      });
+    }
+
+    function showLevelIntro() {
+      const level = LEVELS[state.currentLevelIndex];
+      const player = PLAYERS[state.currentPlayerIndex];
+      const levelQuestions = questionBuckets[level.key];
+
+      setInterstitial({
+        ring: level.label,
+        eyebrow: `${level.label} level`,
+        title: `${player.name}, ${level.label.toLowerCase()} round incoming.`,
+        copy: `${level.blurb} ${LEVEL_SPARK_LINES[level.key][state.currentPlayerIndex % LEVEL_SPARK_LINES[level.key].length]}`,
+        metaItems: [`${levelQuestions.length} questions`, `${state.answeredCount}/${TOTAL_QUESTIONS} answered so far`, `${player.name}'s score: ${state.scores[state.currentPlayerIndex]}`],
+        actionLabel: `Begin ${level.label}`,
+        action: () => renderCurrentQuestion()
+      });
+    }
+
+    function getCurrentLevel() {
+      return LEVELS[state.currentLevelIndex];
+    }
+
+    function getCurrentQuestion() {
+      const level = getCurrentLevel();
+      return questionBuckets[level.key][state.currentQuestionIndex];
+    }
+
+    function getRotatingLine(lines, offset = 0) {
+      const seed = state.currentPlayerIndex + state.currentQuestionIndex + state.answeredCount + offset;
+      return lines[seed % lines.length];
+    }
+
+    function getChemistryPercentage() {
+      if (state.answeredCount === 0) {
+        return 0;
+      }
+
+      const accuracy = Math.round((state.scores[state.currentPlayerIndex] / state.answeredCount) * 100);
+      const streakBoost = Math.min(state.streaks[state.currentPlayerIndex] * 4, 18);
+      return Math.min(100, accuracy + streakBoost);
+    }
+
+    function getStreakCopy(streak) {
+      if (streak >= 6) {
+        return "That streak is full late-night main-character energy.";
+      }
+      if (streak >= 4) {
+        return "Okay, this run is getting dangerously attractive.";
+      }
+      if (streak >= 2) {
+        return "A little rhythm, a little swagger, a little trouble.";
+      }
+      if (streak === 1) {
+        return "First spark landed. Keep the eye contact steady.";
+      }
+      return "One sharp answer can change the mood quickly.";
+    }
+
+    function getChemistryLabel(pct) {
+      if (pct >= 81) return "Soulmates";
+      if (pct >= 61) return "Major Crush";
+      if (pct >= 41) return "Totally Vibing";
+      if (pct >= 21) return "Getting Comfy";
+      return "Just Friends";
+    }
+
+    function renderSparkPanel(lineOverride = null) {
+      const chemistry = getChemistryPercentage();
+      const currentLevel = getCurrentLevel();
+
+      byId("chemistryPercent").textContent = `${chemistry}%`;
+      byId("chemistryFill").style.width = `${chemistry === 0 ? 6 : chemistry}%`;
+      byId("chemistryLabel").textContent = getChemistryLabel(chemistry);
+      byId("streakValue").textContent = String(state.streaks[state.currentPlayerIndex]);
+      byId("streakCopy").textContent = getStreakCopy(state.streaks[state.currentPlayerIndex]);
+      byId("curiosityLine").textContent = lineOverride || getRotatingLine(LEVEL_SPARK_LINES[currentLevel.key]);
+    }
+
+    function renderScoreCards() {
+      PLAYERS.forEach((player, index) => {
+        const scoreCard = byId(`scoreCard${index}`);
+        scoreCard.classList.toggle("active", index === state.currentPlayerIndex);
+        byId(`scoreValue${index}`).textContent = String(state.scores[index]);
+        byId(`scoreMeta${index}`).textContent = index === state.currentPlayerIndex
+          ? `${state.answeredCount} answered | best streak ${state.bestStreaks[index]}`
+          : state.currentPlayerIndex === 0
+            ? "Waiting with mysterious confidence"
+            : `Locked score ${state.scores[index]} | best streak ${state.bestStreaks[index]}`;
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const player = PLAYERS[state.currentPlayerIndex];
+      const level = getCurrentLevel();
+      const levelQuestions = questionBuckets[level.key];
+      const question = getCurrentQuestion();
+      const overallQuestionNumber = state.answeredCount + 1;
+      const progressPercent = (state.answeredCount / TOTAL_QUESTIONS) * 100;
+
+      state.locked = false;
+      clearAdvanceTimer();
+
+      byId("currentPlayerPill").textContent = `${player.name}'s turn`;
+      byId("currentPlayerPill").className = `quiz-pill player ${player.accentClass}`;
+      byId("currentLevelPill").textContent = level.label;
+      byId("currentQuestionPill").textContent = `Question ${overallQuestionNumber} of ${TOTAL_QUESTIONS}`;
+      byId("levelQuestionPill").textContent = `${level.label} ${state.currentQuestionIndex + 1} of ${levelQuestions.length}`;
+      byId("progressTitle").textContent = `Progress through ${player.name}'s run`;
+      byId("progressSummary").textContent = `${state.answeredCount} of ${TOTAL_QUESTIONS} answered`;
+      byId("progressFill").style.width = `${progressPercent}%`;
+      byId("questionMetaLevel").textContent = `${level.label} round`;
+      byId("questionMetaNumber").textContent = `Question ${overallQuestionNumber}`;
+      byId("questionText").textContent = question.question;
+
+      renderScoreCards();
+
+      const optionsContainer = byId("optionsContainer");
+      optionsContainer.innerHTML = "";
+      ["A", "B", "C"].forEach((label, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.innerHTML = `<span class="option-label">${label}</span><span>${question.options[index]}</span>`;
+        button.addEventListener("click", () => handleAnswer(index, button));
+        optionsContainer.appendChild(button);
+      });
+
+      const feedbackBox = byId("feedbackBox");
+      feedbackBox.className = "feedback";
+      feedbackBox.innerHTML = "";
+
+      renderSparkPanel();
+
+      showScreen("quizScreen");
+    }
+
+    function handleAnswer(answerIndex, clickedButton) {
+      if (state.locked) {
+        return;
+      }
+
+      state.locked = true;
+
+      const question = getCurrentQuestion();
+      const isCorrect = answerIndex === question.correctAnswerIndex;
+      const optionButtons = Array.from(document.querySelectorAll(".option"));
+      const feedbackBox = byId("feedbackBox");
+
+      clickedButton.classList.add("selected");
+      optionButtons.forEach((button) => {
+        button.disabled = true;
+      });
+
+      optionButtons.forEach((button, index) => {
+        if (index === question.correctAnswerIndex) {
+          button.classList.add("correct");
+        } else if (index === answerIndex) {
+          button.classList.add("incorrect");
+        }
+      });
+
+      let sparkLine = "";
+      if (isCorrect) {
+        state.scores[state.currentPlayerIndex] += 1;
+        state.streaks[state.currentPlayerIndex] += 1;
+        state.bestStreaks[state.currentPlayerIndex] = Math.max(
+          state.bestStreaks[state.currentPlayerIndex],
+          state.streaks[state.currentPlayerIndex]
+        );
+        state.consecutiveWrong[state.currentPlayerIndex] = 0;
+        sparkLine = getRotatingLine(CORRECT_SPARK_LINES, answerIndex);
+      } else {
+        state.streaks[state.currentPlayerIndex] = 0;
+        state.consecutiveWrong[state.currentPlayerIndex] += 1;
+        sparkLine = getRotatingLine(MISS_SPARK_LINES, answerIndex);
+      }
+
+      state.answeredCount += 1;
+      byId("progressSummary").textContent = `${state.answeredCount} of ${TOTAL_QUESTIONS} answered`;
+      byId("progressFill").style.width = `${(state.answeredCount / TOTAL_QUESTIONS) * 100}%`;
+      renderScoreCards();
+      renderSparkPanel(sparkLine);
+
+      feedbackBox.className = `feedback show ${isCorrect ? "success" : "error"}`;
+      feedbackBox.innerHTML = isCorrect
+        ? `<strong>Correct.</strong><small>${sparkLine} ${question.explanation}</small>`
+        : `<strong>Not quite.</strong><small>${sparkLine} The correct answer was ${question.options[question.correctAnswerIndex]}. ${question.explanation}</small>`;
+
+      if (state.consecutiveWrong[state.currentPlayerIndex] >= 3) {
+        state.consecutiveWrong[state.currentPlayerIndex] = 0;
+        clearAdvanceTimer();
+        showPenaltyModal(state.currentPlayerIndex, () => {
+          state.advanceTimerId = window.setTimeout(() => moveToNextStep(), 400);
+        });
+        return;
+      }
+
+      state.advanceTimerId = window.setTimeout(() => {
+        moveToNextStep();
+      }, FEEDBACK_DELAY);
+    }
+
+    function moveToNextStep() {
+      clearAdvanceTimer();
+
+      const level = getCurrentLevel();
+      const levelQuestions = questionBuckets[level.key];
+      const hasMoreInLevel = state.currentQuestionIndex < levelQuestions.length - 1;
+
+      if (hasMoreInLevel) {
+        state.currentQuestionIndex += 1;
+        renderCurrentQuestion();
+        return;
+      }
+
+      const hasMoreLevels = state.currentLevelIndex < LEVELS.length - 1;
+      if (hasMoreLevels) {
+        state.currentLevelIndex += 1;
+        state.currentQuestionIndex = 0;
+        showChallengeModal(() => showLevelIntro());
+        return;
+      }
+
+      if (state.currentPlayerIndex === 0) {
+        resetPlayerProgress(1);
+        showPlayerIntro(1);
+        return;
+      }
+
+      renderResults();
+    }
+
+    function showPenaltyModal(playerIndex, callback) {
+      const player = PLAYERS[playerIndex];
+      const otherPlayer = PLAYERS[playerIndex === 0 ? 1 : 0];
+      const penalties = [
+        { title: "Three misses in a row!", copy: `${player.name} owes ${otherPlayer.name} one genuine compliment right now. ♥` },
+        { title: "Oof, three slips!", copy: `${player.name} must do a dramatic re-enactment of their favourite Friends scene. 🎭` },
+        { title: "Triple stumble!", copy: `${player.name} has to say something sweet to ${otherPlayer.name}. No skipping. ☕` },
+        { title: "Three in a row!", copy: `${player.name} gives ${otherPlayer.name} a 10-second hug. Timer starts now. 🤗` },
+        { title: "A trio of misses!", copy: `${player.name} must whisper their favourite thing about ${otherPlayer.name}. ✦` }
+      ];
+      const pick = penalties[state.answeredCount % penalties.length];
+      byId("penaltyTitle").textContent = pick.title;
+      byId("penaltyCopy").textContent = pick.copy;
+      const overlay = byId("penaltyModal");
+      overlay.classList.add("visible");
+      const dismiss = byId("penaltyDismiss");
+      const handler = () => {
+        overlay.classList.remove("visible");
+        dismiss.removeEventListener("click", handler);
+        if (typeof callback === "function") callback();
+      };
+      dismiss.addEventListener("click", handler);
+    }
+
+    function showChallengeModal(callback) {
+      const challenges = [
+        { eyebrow: "Easy → Normal", title: "Level-up challenge!", copy: "Before the next round, stare into each other's eyes for 5 seconds without laughing. Good luck. ✦" },
+        { eyebrow: "Normal → Hard", title: "Round transition dare!", copy: "Tell each other one tiny thing you've noticed about the other lately. Sweet or funny, your call. ♥" },
+        { eyebrow: "Level up!", title: "Quick dare before we continue", copy: "High-five each other in the most dramatic way possible, then get back into focus mode. ☕" },
+        { eyebrow: "Round change", title: "Mini challenge!", copy: "Both players guess the other's score so far. Whoever is closer gets bragging rights for this level. 🌙" }
+      ];
+      const pick = challenges[state.currentLevelIndex % challenges.length];
+      byId("challengeEyebrow").textContent = pick.eyebrow;
+      byId("challengeTitle").textContent = pick.title;
+      byId("challengeCopy").textContent = pick.copy;
+      const overlay = byId("challengeModal");
+      overlay.classList.add("visible");
+      const dismiss = byId("challengeDismiss");
+      const handler = () => {
+        overlay.classList.remove("visible");
+        dismiss.removeEventListener("click", handler);
+        if (typeof callback === "function") callback();
+      };
+      dismiss.addEventListener("click", handler);
+    }
+
+    function buildCoupleAwards() {
+      const awards = [];
+      PLAYERS.forEach((player, i) => {
+        const score = state.scores[i];
+        const pct = Math.round((score / TOTAL_QUESTIONS) * 100);
+        const streak = state.bestStreaks[i];
+        let icon, name;
+        if (pct >= 90) { icon = "🏆"; name = "The Trivia Legend"; }
+        else if (pct >= 75) { icon = "🧠"; name = "The Trivia Nerd"; }
+        else if (pct >= 60) { icon = "✨"; name = "The Confident Guesser"; }
+        else if (pct >= 45) { icon = "🎯"; name = "The Steady One"; }
+        else if (streak >= 5) { icon = "🔥"; name = "The Comeback Kid"; }
+        else if (pct >= 30) { icon = "🌙"; name = "The Cozy Guesser"; }
+        else { icon = "☕"; name = "The Chill Player"; }
+        awards.push({ player: player.name, icon, name });
+      });
+      if (state.scores[0] === state.scores[1]) {
+        awards.push({ player: "Chakli & Cupcake", icon: "💞", name: "Perfect Match" });
+      }
+      return awards;
+    }
+
+    function renderResults() {
+      const totalPossible = TOTAL_QUESTIONS;
+      const s0 = state.scores[0];
+      const s1 = state.scores[1];
+      const p0 = Math.round((s0 / totalPossible) * 100);
+      const p1 = Math.round((s1 / totalPossible) * 100);
+
+      const scoresRow = byId("finalScoresRow");
+      scoresRow.innerHTML = "";
+      [{ name: "Chakli", score: s0, pct: p0 }, { name: "Cupcake", score: s1, pct: p1 }].forEach((pl) => {
+        const pill = document.createElement("div");
+        const isWinner = (pl.name === "Chakli" && s0 > s1) || (pl.name === "Cupcake" && s1 > s0);
+        pill.className = `final-score-pill${isWinner ? " winner-pill" : ""}`;
+        pill.innerHTML = `<span class="pill-name">${pl.name}</span><span class="pill-score">${pl.score} / ${totalPossible}</span><span class="pill-pct">${pl.pct}%</span>`;
+        scoresRow.appendChild(pill);
+      });
+
+      let verdictText, noteText;
+      if (s0 > s1) {
+        verdictText = "Chakli takes the midnight crown. ♥";
+        noteText = `Chakli scored ${s0} (${p0}%) vs Cupcake's ${s1} (${p1}%). Best streaks: Chakli ${state.bestStreaks[0]}, Cupcake ${state.bestStreaks[1]}.`;
+      } else if (s1 > s0) {
+        verdictText = "Cupcake steals the final look. ✦";
+        noteText = `Cupcake scored ${s1} (${p1}%) vs Chakli's ${s0} (${p0}%). Best streaks: Cupcake ${state.bestStreaks[1]}, Chakli ${state.bestStreaks[0]}.`;
+      } else {
+        verdictText = "A tie! Perfectly matched energy tonight. 💞";
+        noteText = `Both finished on ${s0}/${totalPossible} (${p0}%). Best streaks: Chakli ${state.bestStreaks[0]}, Cupcake ${state.bestStreaks[1]}.`;
+      }
+      byId("finalVerdict").textContent = verdictText;
+      byId("finalNote").textContent = noteText;
+
+      const awardsSection = byId("awardsSection");
+      awardsSection.innerHTML = "";
+      buildCoupleAwards().forEach((award) => {
+        const chip = document.createElement("div");
+        chip.className = "award-chip";
+        chip.innerHTML = `<span class="award-icon">${award.icon}</span><span class="award-name">${award.name}</span><span class="award-player">${award.player}</span>`;
+        awardsSection.appendChild(chip);
+      });
+
+      showScreen("resultScreen");
+    }
+
+    function restartGame() {
+      clearAdvanceTimer();
+      state.scores = [0, 0];
+      state.streaks = [0, 0];
+      state.bestStreaks = [0, 0];
+      state.consecutiveWrong = [0, 0];
+      resetPlayerProgress(0);
+      showScreen("startScreen");
+    }
+
+    let charClaimed = [false, false];
+
+    function resetCharacterScreen() {
+      charClaimed = [false, false];
+      [0, 1].forEach((i) => {
+        byId("charCard" + i).classList.remove("claimed");
+        const btn = byId("charClaimBtn" + i);
+        btn.disabled = false;
+        btn.textContent = i === 0 ? "I'm Chakli" : "I'm Cupcake";
+      });
+      const letsGo = byId("letsGoButton");
+      letsGo.disabled = true;
+      letsGo.textContent = "Claim both characters first ↑";
+    }
+
+    function claimCharacter(i) {
+      if (charClaimed[i]) return;
+      charClaimed[i] = true;
+      byId("charCard" + i).classList.add("claimed");
+      const btn = byId("charClaimBtn" + i);
+      btn.disabled = true;
+      btn.textContent = "✓ Claimed";
+      if (charClaimed[0] && charClaimed[1]) {
+        const letsGo = byId("letsGoButton");
+        letsGo.disabled = false;
+        letsGo.textContent = "Let's go! 🚀";
+      }
+    }
+
+    function initializeGame() {
+      const validation = validateQuestionBank(QUESTION_BANK);
+      if (validation.errors.length > 0) {
+        renderValidationError(validation.errors);
+        return;
+      }
+
+      questionBuckets = buildQuestionBuckets();
+      setHeroStats(validation.levelCounts);
+      resetPlayerProgress(0);
+
+      byId("showRulesButton").addEventListener("click", () => showScreen("rulesScreen"));
+      byId("skipToRulesButton").addEventListener("click", () => showScreen("rulesScreen"));
+      byId("backToStartButton").addEventListener("click", () => showScreen("startScreen"));
+      byId("beginQuizButton").addEventListener("click", () => {
+        resetCharacterScreen();
+        showScreen("characterScreen");
+      });
+      byId("charClaimBtn0").addEventListener("click", () => claimCharacter(0));
+      byId("charClaimBtn1").addEventListener("click", () => claimCharacter(1));
+      byId("letsGoButton").addEventListener("click", () => {
+        restartGame();
+        showPlayerIntro(0);
+      });
+      byId("charBackButton").addEventListener("click", () => showScreen("rulesScreen"));
+      byId("interstitialActionButton").addEventListener("click", () => {
+        if (typeof interstitialAction === "function") {
+          interstitialAction();
+        }
+      });
+      byId("playAgainButton").addEventListener("click", () => restartGame());
+      byId("screenshotButton").addEventListener("click", () => window.print());
+
+      showScreen("startScreen");
+    }
+
+    initializeGame();
+  </script>
+</body>
+</html>

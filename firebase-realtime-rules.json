@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && (newData.child('players/chakli/id').val() === auth.uid || newData.child('players/cupcake/id').val() === auth.uid)) || data.child('players/chakli/id').val() === auth.uid || data.child('players/cupcake/id').val() === auth.uid || (!data.child('players/chakli/id').exists() && newData.child('players/chakli/id').val() === auth.uid) || (!data.child('players/cupcake/id').exists() && newData.child('players/cupcake/id').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['code', 'status', 'players']) && newData.child('code').isString() && newData.child('status').isString()"
+      }
+    }
+  }
+}

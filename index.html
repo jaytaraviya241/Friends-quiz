@@ -22,6 +22,10 @@
       --success-soft: rgba(8, 42, 50, 0.88);
       --danger: #ff7e9c;
       --danger-soft: rgba(58, 16, 31, 0.84);
+      --sun: #4caeff;
+      --berry: #65d9ff;
+      --cloud: #f4f8ff;
+      --surface: rgba(10, 19, 35, 0.82);
       --ink: #f4f8ff;
       --muted: #a8bddb;
       --surface-1: rgba(6, 12, 22, 0.96);
@@ -164,7 +168,7 @@
     h3 {
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1.1;
-      letter-spacing: 0.01em;
+      letter-spacing: 0;
     }
 
     h1 {
@@ -1115,6 +1119,14 @@
     @media (max-width: 640px) {
       body {
         padding: 10px;
+        width: 100%;
+        max-width: 100vw;
+      }
+
+      .app-shell {
+        width: calc(100vw - 20px);
+        max-width: 100%;
+        min-width: 0;
       }
 
       .app-shell::before {
@@ -1123,6 +1135,27 @@
 
       .screen {
         padding: 20px 16px;
+      }
+
+      h1 {
+        font-size: 2.05rem;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+      }
+
+      p,
+      .hero-copy p.lead,
+      .status-line,
+      .sync-note {
+        overflow-wrap: break-word;
+      }
+
+      .eyebrow {
+        max-width: 100%;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
       }
 
       .top-strip,
@@ -1190,6 +1223,10 @@
     @media (max-width: 400px) {
       .screen {
         padding: 16px 12px;
+      }
+
+      h1 {
+        font-size: 1.95rem;
       }
 
       .char-name {
@@ -1360,6 +1397,199 @@
     .final-score-pill .pill-pct { font-size: 0.78rem; color: var(--latte); }
     .final-verdict { font-size: 1rem; font-weight: 700; color: var(--honey); margin-bottom: 6px; }
     .final-note { font-size: 0.85rem; color: var(--latte); line-height: 1.6; }
+
+    /* ── Online room flow ── */
+    .room-start-card,
+    .invite-card,
+    .status-card {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at top right, rgba(101, 217, 255, 0.1), transparent 32%),
+        rgba(9, 19, 35, 0.88);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 14px;
+    }
+
+    .room-start-card h3,
+    .invite-card h3,
+    .status-card h3 {
+      color: var(--eggplant);
+    }
+
+    .join-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .room-input,
+    .room-link-field {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(4, 11, 24, 0.88);
+      color: var(--ink);
+      padding: 0 18px;
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .room-input:focus,
+    .room-link-field:focus {
+      border-color: var(--line-strong);
+      box-shadow: 0 0 0 3px rgba(76, 174, 255, 0.14);
+    }
+
+    .room-input {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .room-link-field {
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .status-line {
+      min-height: 1.35em;
+      color: var(--latte);
+      font-size: 0.9rem;
+    }
+
+    .status-line.error {
+      color: #ffd5de;
+    }
+
+    .status-line.success {
+      color: #b4fff0;
+    }
+
+    .room-layout {
+      display: grid;
+      gap: 22px;
+      align-content: start;
+      min-height: 700px;
+    }
+
+    .room-code {
+      font-size: clamp(2.2rem, 10vw, 5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--eggplant);
+      letter-spacing: 0.12em;
+      text-align: center;
+      padding: 18px 10px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(18, 43, 81, 0.9), rgba(46, 109, 255, 0.25));
+      border: 1px solid var(--line-strong);
+    }
+
+    .room-player-grid,
+    .answer-status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .room-player-card,
+    .answer-status-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 13, 24, 0.9);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+      min-height: 116px;
+    }
+
+    .room-player-card.active,
+    .answer-status-card.locked {
+      border-color: var(--line-strong);
+      box-shadow: 0 16px 28px rgba(76, 174, 255, 0.12);
+    }
+
+    .room-player-name,
+    .answer-status-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--eggplant);
+      font-weight: 900;
+    }
+
+    .room-player-name::before,
+    .answer-status-name::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--mustard);
+      box-shadow: 0 0 0 4px rgba(76, 174, 255, 0.14);
+    }
+
+    .room-player-card.berry .room-player-name::before,
+    .answer-status-card.berry .answer-status-name::before {
+      background: var(--rose);
+      box-shadow: 0 0 0 4px rgba(101, 217, 255, 0.14);
+    }
+
+    .room-player-state,
+    .answer-status-state {
+      color: var(--latte);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .room-player-state strong,
+    .answer-status-state strong {
+      color: var(--honey);
+    }
+
+    .sync-note {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(76, 174, 255, 0.1);
+      border: 1px solid rgba(135, 227, 255, 0.16);
+      color: var(--mocha);
+      line-height: 1.55;
+    }
+
+    .next-question-button[hidden] {
+      display: none;
+    }
+
+    .button:disabled,
+    .button[disabled] {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .option.ghost-locked {
+      opacity: 0.78;
+    }
+
+    @media (max-width: 640px) {
+      .join-row,
+      .room-player-grid,
+      .answer-status-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .room-code {
+        letter-spacing: 0.08em;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1379,7 +1609,7 @@
           <div class="hero-copy">
             <span class="eyebrow">Midnight blue couple quiz</span>
             <h1>Who's the Biggest Friends Fan?</h1>
-            <p class="lead">A moodier, flirtier Friends showdown for Chakli and Cupcake. Every round builds a little more curiosity, a little more tension, and a lot more late-night competitive chemistry.</p>
+            <p class="lead">A real two-phone Friends showdown for Chakli and Cupcake. Create a room, send the link, answer privately, then reveal the truth only when both of you have locked in.</p>
             <div class="badge-row">
               <div class="player-chip sun"><span></span>Chakli</div>
               <div class="player-chip berry"><span></span>Cupcake</div>
@@ -1401,15 +1631,25 @@
             </article>
           </div>
 
+          <div class="room-start-card">
+            <h3>Start online</h3>
+            <p>One player creates a room. The other joins with the code or link from their own phone. No shared-device shortcuts, promise.</p>
+            <div class="join-row">
+              <input class="room-input" id="joinCodeInput" maxlength="6" placeholder="ROOM CODE" autocomplete="off" inputmode="text">
+              <button class="button secondary" id="joinRoomButton">Join room</button>
+            </div>
+            <p class="status-line" id="firebaseStatus">Checking realtime setup...</p>
+          </div>
+
           <div class="hero-actions">
-            <button class="button primary" id="showRulesButton">Start the midnight duel</button>
-            <button class="button secondary" id="skipToRulesButton">Preview the vibe</button>
+            <button class="button primary" id="showRulesButton">Create a room</button>
+            <button class="button secondary" id="skipToRulesButton">How it works</button>
           </div>
         </div>
 
         <aside class="hero-card">
           <h3>Tonight's vibe</h3>
-          <p>Both players answer the same 100-question set in the same order for a fair matchup. Each correct answer adds a point, boosts the energy, and pushes the chemistry meter a little higher.</p>
+          <p>Both players answer the same question at the same time. Your answer locks privately, the room waits for the other phone, and the correct answer appears only after both choices are in.</p>
 
           <div class="level-grid">
             <article class="level-pill easy">
@@ -1429,9 +1669,9 @@
           <div class="panel">
             <h3>Why this one feels electric</h3>
             <ul class="rules-list">
-              <li><strong>1</strong><p>Chakli goes first, then Cupcake gets the exact same question path.</p></li>
-              <li><strong>2</strong><p>Every answer triggers instant feedback, a streak update, and a curiosity shift.</p></li>
-              <li><strong>3</strong><p>The final screen compares scores, percentages, and who owned the room.</p></li>
+              <li><strong>1</strong><p>Create a private room code and send the invite link to the other phone.</p></li>
+              <li><strong>2</strong><p>Both choices lock before anyone sees the correct answer or score change.</p></li>
+              <li><strong>3</strong><p>The final screen lands on both phones with synced scores, streaks, and couple awards.</p></li>
             </ul>
           </div>
         </aside>
@@ -1443,33 +1683,33 @@
         <div class="stack">
           <span class="eyebrow">Before the late-night sparks</span>
           <h2>How to play</h2>
-          <p>The game keeps the suspense clean. One player finishes the full set first, then the second player takes the exact same route through Easy, Normal, and Hard.</p>
+          <p>The suspense stays clean because both phones see the same question together. The app locks each answer, waits for both players, then reveals the correct choice and synced scores at the same time.</p>
         </div>
 
         <div class="rules-grid">
           <article class="panel">
             <h3>Core rules</h3>
             <ul class="rules-list">
-              <li><strong>A</strong><p>Chakli answers first. Cupcake answers second.</p></li>
-              <li><strong>B</strong><p>There are 100 questions total: 35 Easy, 35 Normal, and 30 Hard.</p></li>
+              <li><strong>A</strong><p>One player creates a room. The other joins by code or invite link from another phone.</p></li>
+              <li><strong>B</strong><p>There are 100 synced questions total: 35 Easy, 35 Normal, and 30 Hard.</p></li>
               <li><strong>C</strong><p>Every correct answer scores 1 point. Wrong answers score 0.</p></li>
-              <li><strong>D</strong><p>Answers lock instantly, show feedback, update the chemistry panel, then advance automatically.</p></li>
+              <li><strong>D</strong><p>The correct answer and score update appear only after both players have locked their answers.</p></li>
             </ul>
           </article>
 
           <article class="panel">
             <h3>Best way to play</h3>
             <ul class="rules-list">
-              <li><strong>1</strong><p>The waiting player should look away and keep the mystery intact.</p></li>
-              <li><strong>2</strong><p>Use the level intros as your handoff beats between rounds.</p></li>
-              <li><strong>3</strong><p>Watch the chemistry meter and streak tracker shift with every answer.</p></li>
-              <li><strong>4</strong><p>If the scores match, the game turns the finish into a shared photo-finish moment.</p></li>
+              <li><strong>1</strong><p>Pick your side on your own phone: Chakli or Cupcake.</p></li>
+              <li><strong>2</strong><p>Answer honestly before peeking at each other. The lock screen protects the suspense.</p></li>
+              <li><strong>3</strong><p>Use the synced reveal as your mini celebration, roast, or dramatic eye contact break.</p></li>
+              <li><strong>4</strong><p>If the scores match, the final card turns it into a shared photo-finish moment.</p></li>
             </ul>
           </article>
         </div>
 
         <div class="hero-actions">
-          <button class="button primary" id="beginQuizButton">Chakli takes the first move</button>
+          <button class="button primary" id="beginQuizButton">Create the room</button>
           <button class="button secondary" id="backToStartButton">Back</button>
         </div>
       </div>
@@ -1479,31 +1719,71 @@
       <div class="char-select-layout">
         <div class="char-screen-header">
           <span class="eyebrow">Before we begin</span>
-          <h2>Who's playing who tonight?</h2>
-          <p class="char-screen-sub">Each player taps their character to claim it. Both need to claim before we can start the vibe.</p>
+          <h2>Claim your phone</h2>
+          <p class="char-screen-sub" id="characterScreenSub">Choose your side for this online room. The other player will claim the remaining character from their own phone.</p>
         </div>
 
         <div class="char-select-grid">
           <div class="char-card sun" id="charCard0">
             <div class="char-emoji">🌻</div>
             <div class="char-name">Chakli</div>
-            <p class="char-tagline">The quiz host. The tease. The one who started this whole thing.</p>
-            <button class="button primary char-claim-btn" id="charClaimBtn0">I'm Chakli</button>
+            <p class="char-tagline" id="charTagline0">The quiz host. The tease. The one who started this whole thing.</p>
+            <button class="button primary char-claim-btn" id="charClaimBtn0">Claim Chakli</button>
             <div class="char-claimed-badge" id="charClaimedBadge0">✓ Claimed!</div>
           </div>
 
           <div class="char-card berry" id="charCard1">
             <div class="char-emoji">🧁</div>
             <div class="char-name">Cupcake</div>
-            <p class="char-tagline">Sweet on the outside. Dangerously accurate on the inside.</p>
-            <button class="button secondary char-claim-btn" id="charClaimBtn1">I'm Cupcake</button>
+            <p class="char-tagline" id="charTagline1">Sweet on the outside. Dangerously accurate on the inside.</p>
+            <button class="button secondary char-claim-btn" id="charClaimBtn1">Claim Cupcake</button>
             <div class="char-claimed-badge" id="charClaimedBadge1">✓ Claimed!</div>
           </div>
         </div>
 
         <div class="char-actions">
-          <button class="button highlight" id="letsGoButton" disabled>Claim both characters first ↑</button>
-          <button class="button secondary" id="charBackButton">Back to rules</button>
+          <button class="button highlight" id="letsGoButton" disabled>Pick a character on this phone</button>
+          <button class="button secondary" id="charBackButton">Back</button>
+          <p class="status-line" id="characterStatusLine"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="roomScreen">
+      <div class="room-layout">
+        <div class="stack">
+          <span class="eyebrow">Online room</span>
+          <h2 id="roomTitle">Room is warming up</h2>
+          <p id="roomCopy">Send the code or invite link to the other phone. When both players are claimed, either of you can start the synced quiz.</p>
+        </div>
+
+        <div class="invite-card">
+          <h3>Invite code</h3>
+          <div class="room-code" id="roomCodeDisplay">------</div>
+          <input class="room-link-field" id="roomLinkField" readonly value="">
+          <div class="hero-actions">
+            <button class="button primary" id="copyInviteButton">Copy invite link</button>
+            <button class="button secondary" id="copyCodeButton">Copy code</button>
+          </div>
+          <p class="status-line" id="roomStatusLine"></p>
+        </div>
+
+        <div class="room-player-grid">
+          <article class="room-player-card sun" id="roomPlayerCard0">
+            <div class="room-player-name">Chakli</div>
+            <p class="room-player-state" id="roomPlayerState0">Waiting to claim this side.</p>
+          </article>
+          <article class="room-player-card berry" id="roomPlayerCard1">
+            <div class="room-player-name">Cupcake</div>
+            <p class="room-player-state" id="roomPlayerState1">Waiting to claim this side.</p>
+          </article>
+        </div>
+
+        <p class="sync-note" id="roomSyncNote">Answers are locked as hidden commitments first. The app reveals choices and scores only after both phones have answered.</p>
+
+        <div class="hero-actions">
+          <button class="button highlight" id="roomStartButton" disabled>Waiting for both players</button>
+          <button class="button secondary" id="leaveRoomButton">Leave room</button>
         </div>
       </div>
     </section>
@@ -1525,11 +1805,11 @@
       <div class="quiz-layout">
         <div class="top-strip">
           <div class="badge-row">
-            <div class="quiz-pill player sun" id="currentPlayerPill">Chakli's turn</div>
+            <div class="quiz-pill player sun" id="currentPlayerPill">Your phone</div>
             <div class="quiz-pill" id="currentLevelPill">Easy</div>
             <div class="quiz-pill" id="currentQuestionPill">Question 1 of 100</div>
           </div>
-          <div class="quiz-pill" id="levelQuestionPill">Easy 1 of 35</div>
+          <div class="quiz-pill" id="levelQuestionPill">Room synced</div>
         </div>
 
         <div class="score-grid">
@@ -1547,7 +1827,7 @@
 
         <section class="progress-panel">
           <div class="progress-row">
-            <strong id="progressTitle">Progress through this player run</strong>
+            <strong id="progressTitle">Shared room progress</strong>
             <span id="progressSummary">0 of 100 answered</span>
           </div>
           <div class="progress-track">
@@ -1555,18 +1835,29 @@
           </div>
         </section>
 
+        <section class="answer-status-grid">
+          <article class="answer-status-card sun" id="answerStatusCard0">
+            <div class="answer-status-name">Chakli</div>
+            <p class="answer-status-state" id="answerStatusState0">Waiting for the question.</p>
+          </article>
+          <article class="answer-status-card berry" id="answerStatusCard1">
+            <div class="answer-status-name">Cupcake</div>
+            <p class="answer-status-state" id="answerStatusState1">Waiting for the question.</p>
+          </article>
+        </section>
+
         <section class="spark-panel">
           <article class="spark-card">
-            <span class="spark-label">Chemistry meter</span>
+            <span class="spark-label">Room chemistry</span>
             <strong class="spark-value" id="chemistryPercent">0%</strong>
             <div class="mini-meter">
               <div class="mini-meter-fill" id="chemistryFill"></div>
             </div>
             <span class="chemistry-label-text" id="chemistryLabel">Just Friends</span>
-            <p>Built from accuracy, rhythm, and a little bit of swagger.</p>
+            <p>Built from shared accuracy, streak pressure, and a little bit of swagger.</p>
           </article>
           <article class="spark-card">
-            <span class="spark-label">Hot streak</span>
+            <span class="spark-label">Your streak</span>
             <strong class="spark-value" id="streakValue">0</strong>
             <p id="streakCopy">One sharp answer can change the mood quickly.</p>
           </article>
@@ -1584,6 +1875,7 @@
           <h2 class="question-text" id="questionText">Question text</h2>
           <div class="options" id="optionsContainer"></div>
           <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+          <button class="button highlight next-question-button" id="nextQuestionButton" hidden>Next question together</button>
         </article>
       </div>
     </section>
@@ -1601,7 +1893,7 @@
         </div>
         <div class="hero-actions">
           <button class="button primary" id="screenshotButton">📸 Save this moment</button>
-          <button class="button primary" id="playAgainButton">Play again</button>
+          <button class="button primary" id="playAgainButton">Play again together</button>
         </div>
       </div>
     </section>
@@ -2363,6 +2655,1076 @@
     }
 
     initializeGame();
+
+    const FIREBASE_SDK_VERSION = "10.13.0";
+    // Paste your Firebase web app config here before publishing to GitHub Pages.
+    // Enable Realtime Database and Anonymous sign-in in the same Firebase project.
+    const FIREBASE_CONFIG = window.FRIENDS_FIREBASE_CONFIG || {
+      apiKey: "",
+      authDomain: "",
+      databaseURL: "",
+      projectId: "",
+      appId: ""
+    };
+
+    const ROLE_KEYS = ["chakli", "cupcake"];
+    const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const ONLINE_STORAGE_KEY = "friendsQuizOnlineSession";
+    const ONLINE_PLAYER_KEY = "friendsQuizOnlinePlayerId";
+
+    const onlineState = {
+      mode: "create",
+      pendingJoinCode: "",
+      roomCode: "",
+      roleKey: "",
+      playerId: getOrCreateOnlinePlayerId(),
+      room: null,
+      firebase: null,
+      unsubscribeRoom: null,
+      revealInFlight: "",
+      finalizeInFlight: "",
+      controls: {}
+    };
+
+    bootOnlineMultiplayer();
+
+    function bootOnlineMultiplayer() {
+      onlineState.controls = takeOverControls([
+        "showRulesButton",
+        "skipToRulesButton",
+        "beginQuizButton",
+        "backToStartButton",
+        "charClaimBtn0",
+        "charClaimBtn1",
+        "letsGoButton",
+        "charBackButton",
+        "joinRoomButton",
+        "roomStartButton",
+        "leaveRoomButton",
+        "copyInviteButton",
+        "copyCodeButton",
+        "playAgainButton",
+        "screenshotButton",
+        "nextQuestionButton"
+      ]);
+
+      const controls = onlineState.controls;
+      controls.showRulesButton.addEventListener("click", () => openCharacterScreen("create"));
+      controls.skipToRulesButton.addEventListener("click", () => showScreen("rulesScreen"));
+      controls.beginQuizButton.addEventListener("click", () => openCharacterScreen("create"));
+      controls.backToStartButton.addEventListener("click", () => showScreen("startScreen"));
+      controls.charClaimBtn0.addEventListener("click", () => claimOnlineRole(ROLE_KEYS[0]));
+      controls.charClaimBtn1.addEventListener("click", () => claimOnlineRole(ROLE_KEYS[1]));
+      controls.letsGoButton.addEventListener("click", () => setCharacterStatus("Choose Chakli or Cupcake above.", "error"));
+      controls.charBackButton.addEventListener("click", () => showScreen("startScreen"));
+      controls.joinRoomButton.addEventListener("click", () => openJoinFromInput());
+      controls.roomStartButton.addEventListener("click", () => startSyncedRoom());
+      controls.leaveRoomButton.addEventListener("click", () => leaveOnlineRoom());
+      controls.copyInviteButton.addEventListener("click", () => copyRoomInvite("link"));
+      controls.copyCodeButton.addEventListener("click", () => copyRoomInvite("code"));
+      controls.playAgainButton.addEventListener("click", () => startSyncedRoom(true));
+      controls.screenshotButton.addEventListener("click", () => window.print());
+      controls.nextQuestionButton.addEventListener("click", () => advanceSyncedRoom());
+
+      const joinInput = byId("joinCodeInput");
+      joinInput.addEventListener("input", () => {
+        joinInput.value = sanitizeRoomCode(joinInput.value);
+      });
+      joinInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          openJoinFromInput();
+        }
+      });
+
+      syncFirebaseSetupUi();
+      hydrateInviteFromUrl();
+    }
+
+    function takeOverControls(ids) {
+      return ids.reduce((controls, id) => {
+        const node = byId(id);
+        if (!node) {
+          return controls;
+        }
+        const clone = node.cloneNode(true);
+        node.replaceWith(clone);
+        controls[id] = clone;
+        return controls;
+      }, {});
+    }
+
+    function getOrCreateOnlinePlayerId() {
+      let playerId = localStorage.getItem(ONLINE_PLAYER_KEY);
+      if (!playerId) {
+        playerId = crypto.randomUUID ? crypto.randomUUID() : `player-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        localStorage.setItem(ONLINE_PLAYER_KEY, playerId);
+      }
+      return playerId;
+    }
+
+    function hasFirebaseConfig() {
+      return ["apiKey", "authDomain", "databaseURL", "projectId", "appId"].every((key) => {
+        const value = FIREBASE_CONFIG[key];
+        return typeof value === "string" && value.trim() && !value.includes("YOUR_");
+      });
+    }
+
+    function syncFirebaseSetupUi() {
+      const ready = hasFirebaseConfig();
+      const status = byId("firebaseStatus");
+      status.textContent = ready
+        ? "Realtime room service is ready. Create a room or join with a code."
+        : "Add your Firebase web config in FIREBASE_CONFIG to enable real online rooms on GitHub Pages.";
+      status.className = `status-line ${ready ? "success" : "error"}`;
+      ["showRulesButton", "joinRoomButton", "beginQuizButton"].forEach((id) => {
+        if (onlineState.controls[id]) {
+          onlineState.controls[id].disabled = !ready && id !== "beginQuizButton";
+        }
+      });
+    }
+
+    async function getFirebaseClient() {
+      if (onlineState.firebase) {
+        return onlineState.firebase;
+      }
+      if (!hasFirebaseConfig()) {
+        throw new Error("Firebase config is missing. Paste your web app config into FIREBASE_CONFIG first.");
+      }
+
+      const [appModule, databaseModule, authModule] = await Promise.all([
+        import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`),
+        import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-database.js`),
+        import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-auth.js`)
+      ]);
+      const app = appModule.initializeApp(FIREBASE_CONFIG);
+      const database = databaseModule.getDatabase(app);
+      const auth = authModule.getAuth(app);
+      try {
+        const credential = await authModule.signInAnonymously(auth);
+        onlineState.playerId = credential.user.uid;
+        localStorage.setItem(ONLINE_PLAYER_KEY, onlineState.playerId);
+      } catch (error) {
+        throw new Error(`Enable Anonymous sign-in in Firebase Authentication, then reload. ${error.message}`);
+      }
+      onlineState.firebase = { ...databaseModule, database, auth };
+      return onlineState.firebase;
+    }
+
+    function hydrateInviteFromUrl() {
+      const code = getRoomCodeFromHash();
+      if (!code) {
+        const saved = readOnlineSession();
+        if (saved && saved.roomCode && saved.roleKey) {
+          byId("joinCodeInput").value = saved.roomCode;
+          byId("firebaseStatus").textContent = `Last room found: ${saved.roomCode}. Join again if you want to reconnect.`;
+        }
+        return;
+      }
+
+      byId("joinCodeInput").value = code;
+      if (hasFirebaseConfig()) {
+        openCharacterScreen("join", code);
+      } else {
+        byId("firebaseStatus").textContent = `Invite link detected for room ${code}, but Firebase config is missing.`;
+        byId("firebaseStatus").className = "status-line error";
+      }
+    }
+
+    function getRoomCodeFromHash() {
+      const hash = window.location.hash.replace(/^#/, "");
+      const params = new URLSearchParams(hash);
+      return sanitizeRoomCode(params.get("room") || "");
+    }
+
+    function sanitizeRoomCode(value) {
+      return String(value || "")
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 6);
+    }
+
+    function openJoinFromInput() {
+      const code = sanitizeRoomCode(byId("joinCodeInput").value);
+      if (code.length < 4) {
+        setFirebaseStatus("Enter the room code from the invite link.", "error");
+        return;
+      }
+      openCharacterScreen("join", code);
+    }
+
+    async function openCharacterScreen(mode, roomCode = "") {
+      onlineState.mode = mode;
+      onlineState.pendingJoinCode = sanitizeRoomCode(roomCode);
+      resetOnlineCharacterCards();
+
+      byId("characterScreenSub").textContent = mode === "create"
+        ? "Pick who this phone belongs to. The room will be created after you claim a side."
+        : `Joining room ${onlineState.pendingJoinCode}. Pick the unclaimed side on this phone.`;
+      onlineState.controls.letsGoButton.style.display = "none";
+      setCharacterStatus(mode === "create" ? "Choose a side to create the room." : "Checking room claims...", "");
+      showScreen("characterScreen");
+
+      if (mode === "join") {
+        await previewJoinableRoom();
+      }
+    }
+
+    function resetOnlineCharacterCards() {
+      ROLE_KEYS.forEach((roleKey, index) => {
+        const card = byId(`charCard${index}`);
+        const button = onlineState.controls[`charClaimBtn${index}`];
+        card.classList.remove("claimed");
+        button.disabled = false;
+        button.textContent = onlineState.mode === "create"
+          ? `Create as ${getPlayerMeta(roleKey).name}`
+          : `Join as ${getPlayerMeta(roleKey).name}`;
+      });
+    }
+
+    async function previewJoinableRoom() {
+      try {
+        const firebase = await getFirebaseClient();
+        const snapshot = await firebase.get(firebase.ref(firebase.database, `rooms/${onlineState.pendingJoinCode}`));
+        if (!snapshot.exists()) {
+          setCharacterStatus("That room code was not found. Check the invite and try again.", "error");
+          ROLE_KEYS.forEach((_, index) => {
+            onlineState.controls[`charClaimBtn${index}`].disabled = true;
+          });
+          return;
+        }
+
+        const room = snapshot.val();
+        ROLE_KEYS.forEach((roleKey, index) => {
+          const claimed = room.players && room.players[roleKey];
+          const isMine = claimed && claimed.id === onlineState.playerId;
+          const button = onlineState.controls[`charClaimBtn${index}`];
+          byId(`charCard${index}`).classList.toggle("claimed", Boolean(claimed));
+          if (claimed && !isMine) {
+            button.disabled = true;
+            button.textContent = `${getPlayerMeta(roleKey).name} is claimed`;
+          } else if (isMine) {
+            button.textContent = `Rejoin as ${getPlayerMeta(roleKey).name}`;
+          }
+        });
+        setCharacterStatus(room.status === "lobby"
+          ? "Room found. Claim the open side."
+          : "Room found. You can rejoin only if this phone already claimed a side.", "success");
+      } catch (error) {
+        setCharacterStatus(error.message, "error");
+      }
+    }
+
+    async function claimOnlineRole(roleKey) {
+      if (onlineState.mode === "create") {
+        await createOnlineRoom(roleKey);
+      } else {
+        await joinOnlineRoom(roleKey);
+      }
+    }
+
+    async function createOnlineRoom(roleKey) {
+      setCharacterStatus("Creating a private room...", "");
+      try {
+        const firebase = await getFirebaseClient();
+        const code = await generateUniqueRoomCode(firebase);
+        const now = Date.now();
+        const room = {
+          code,
+          status: "lobby",
+          hostId: onlineState.playerId,
+          createdAt: now,
+          updatedAt: now,
+          questionCursor: 0,
+          roundId: makeRoundId(0),
+          players: {
+            [roleKey]: makeOnlinePlayer(roleKey)
+          }
+        };
+
+        await firebase.set(firebase.ref(firebase.database, `rooms/${code}`), room);
+        await enterOnlineRoom(code, roleKey);
+      } catch (error) {
+        setCharacterStatus(error.message, "error");
+      }
+    }
+
+    async function joinOnlineRoom(roleKey) {
+      const code = onlineState.pendingJoinCode;
+      setCharacterStatus(`Joining room ${code}...`, "");
+      try {
+        const firebase = await getFirebaseClient();
+        const roomRef = firebase.ref(firebase.database, `rooms/${code}`);
+        const roomSnapshot = await firebase.get(roomRef);
+        if (!roomSnapshot.exists()) {
+          throw new Error("That room code was not found.");
+        }
+
+        const room = roomSnapshot.val();
+        const existingPlayer = room.players && room.players[roleKey];
+        if (room.status !== "lobby" && (!existingPlayer || existingPlayer.id !== onlineState.playerId)) {
+          throw new Error("This game already started. Only an already-claimed phone can rejoin.");
+        }
+
+        const playerRef = firebase.ref(firebase.database, `rooms/${code}/players/${roleKey}`);
+        const transaction = await firebase.runTransaction(playerRef, (currentPlayer) => {
+          if (currentPlayer && currentPlayer.id && currentPlayer.id !== onlineState.playerId) {
+            return;
+          }
+          return {
+            ...(currentPlayer || {}),
+            ...makeOnlinePlayer(roleKey),
+            score: Number(currentPlayer?.score || 0),
+            streak: Number(currentPlayer?.streak || 0),
+            bestStreak: Number(currentPlayer?.bestStreak || 0),
+            answeredCount: Number(currentPlayer?.answeredCount || 0)
+          };
+        });
+
+        if (!transaction.committed) {
+          throw new Error(`${getPlayerMeta(roleKey).name} is already claimed on another phone.`);
+        }
+
+        await firebase.update(roomRef, { updatedAt: Date.now() });
+        await enterOnlineRoom(code, roleKey);
+      } catch (error) {
+        setCharacterStatus(error.message, "error");
+        await previewJoinableRoom();
+      }
+    }
+
+    async function enterOnlineRoom(roomCode, roleKey) {
+      const firebase = await getFirebaseClient();
+      if (onlineState.unsubscribeRoom) {
+        onlineState.unsubscribeRoom();
+      }
+
+      onlineState.roomCode = roomCode;
+      onlineState.roleKey = roleKey;
+      saveOnlineSession(roomCode, roleKey);
+      setRoomHash(roomCode);
+
+      const playerPath = `rooms/${roomCode}/players/${roleKey}`;
+      await firebase.update(firebase.ref(firebase.database, playerPath), {
+        online: true,
+        lastSeen: Date.now()
+      });
+      firebase.onDisconnect(firebase.ref(firebase.database, playerPath)).update({
+        online: false,
+        lastSeen: Date.now()
+      });
+
+      onlineState.unsubscribeRoom = firebase.onValue(firebase.ref(firebase.database, `rooms/${roomCode}`), (snapshot) => {
+        const room = snapshot.val();
+        if (!room) {
+          setFirebaseStatus("That room was closed or removed.", "error");
+          showScreen("startScreen");
+          return;
+        }
+        onlineState.room = room;
+        renderOnlineRoom(room);
+      }, (error) => {
+        setFirebaseStatus(error.message, "error");
+        showScreen("startScreen");
+      });
+    }
+
+    function renderOnlineRoom(room) {
+      if (room.status === "lobby") {
+        renderLobby(room);
+        return;
+      }
+      if (room.status === "answering" || room.status === "reveal") {
+        renderOnlineQuiz(room);
+        maybeRevealMyLockedAnswer(room);
+        maybeFinalizeOnlineRound(room);
+        return;
+      }
+      if (room.status === "finished") {
+        renderOnlineResults(room);
+      }
+    }
+
+    function renderLobby(room) {
+      byId("roomTitle").textContent = `Room ${room.code}`;
+      byId("roomCopy").textContent = `${getPlayerMeta(onlineState.roleKey).name}, keep this page open and send the invite to the other phone.`;
+      byId("roomCodeDisplay").textContent = room.code;
+      byId("roomLinkField").value = buildInviteLink(room.code);
+
+      ROLE_KEYS.forEach((roleKey, index) => {
+        const player = room.players && room.players[roleKey];
+        const meta = getPlayerMeta(roleKey);
+        const card = byId(`roomPlayerCard${index}`);
+        card.classList.toggle("active", Boolean(player));
+        const stateLine = byId(`roomPlayerState${index}`);
+        if (!player) {
+          stateLine.textContent = "Waiting to claim this side.";
+        } else {
+          const isYou = player.id === onlineState.playerId;
+          stateLine.innerHTML = `<strong>${isYou ? "You are in" : "Claimed"}</strong><br>${player.online ? "Online and ready" : "Away, but still claimed"}`;
+        }
+        card.querySelector(".room-player-name").textContent = meta.name;
+      });
+
+      const bothReady = hasBothPlayers(room);
+      onlineState.controls.roomStartButton.disabled = !bothReady;
+      onlineState.controls.roomStartButton.textContent = bothReady ? "Start synced quiz" : "Waiting for both players";
+      byId("roomStatusLine").textContent = bothReady
+        ? "Both phones are in. Either player can start."
+        : "Share the code or link so the second phone can join.";
+      byId("roomStatusLine").className = `status-line ${bothReady ? "success" : ""}`;
+      showScreen("roomScreen");
+    }
+
+    async function startSyncedRoom(isReplay = false) {
+      if (!onlineState.roomCode) {
+        return;
+      }
+      try {
+        const firebase = await getFirebaseClient();
+        const roomRef = firebase.ref(firebase.database, `rooms/${onlineState.roomCode}`);
+        const transaction = await firebase.runTransaction(roomRef, (room) => {
+          if (!room || !hasBothPlayers(room)) {
+            return room;
+          }
+          const now = Date.now();
+          const players = {};
+          ROLE_KEYS.forEach((roleKey) => {
+            players[roleKey] = {
+              ...room.players[roleKey],
+              score: 0,
+              streak: 0,
+              bestStreak: 0,
+              answeredCount: 0,
+              online: room.players[roleKey].id === onlineState.playerId ? true : Boolean(room.players[roleKey].online)
+            };
+          });
+          return {
+            ...room,
+            status: "answering",
+            questionCursor: 0,
+            roundId: makeRoundId(0),
+            players,
+            rounds: null,
+            lastReveal: null,
+            startedAt: now,
+            replayedAt: isReplay ? now : room.replayedAt || null,
+            updatedAt: now
+          };
+        });
+        if (!transaction.committed) {
+          byId("roomStatusLine").textContent = "Both players need to be in the room first.";
+          byId("roomStatusLine").className = "status-line error";
+        }
+      } catch (error) {
+        setFirebaseStatus(error.message, "error");
+      }
+    }
+
+    function renderOnlineQuiz(room) {
+      const cursor = Number(room.questionCursor || 0);
+      const question = QUESTION_BANK[cursor];
+      if (!question) {
+        renderOnlineResults({ ...room, status: "finished" });
+        return;
+      }
+
+      const roundId = room.roundId || makeRoundId(cursor);
+      const round = getRound(room);
+      const currentMeta = getQuestionMeta(cursor);
+      const player = getRoomPlayer(room, onlineState.roleKey);
+      const localAnswer = readLocalAnswer(room.code, roundId, onlineState.roleKey);
+      const hasMyCommit = Boolean(round.commits && round.commits[onlineState.roleKey]);
+      const bothCommitted = haveBothCommitted(room);
+      const bothRevealed = haveBothRevealed(room);
+      const isReveal = room.status === "reveal";
+      const myRevealedAnswer = round.reveals && round.reveals[onlineState.roleKey];
+      const myAnswerIndex = myRevealedAnswer?.answerIndex ?? localAnswer?.answerIndex;
+
+      byId("currentPlayerPill").textContent = `You are ${getPlayerMeta(onlineState.roleKey).name}`;
+      byId("currentPlayerPill").className = `quiz-pill player ${getPlayerMeta(onlineState.roleKey).accentClass}`;
+      byId("currentLevelPill").textContent = currentMeta.level.label;
+      byId("currentQuestionPill").textContent = `Question ${cursor + 1} of ${TOTAL_QUESTIONS}`;
+      byId("levelQuestionPill").textContent = `${currentMeta.level.label} ${currentMeta.levelNumber} of ${currentMeta.levelTotal}`;
+
+      const completedCount = isReveal ? cursor + 1 : cursor;
+      byId("progressTitle").textContent = `Room ${room.code} progress`;
+      byId("progressSummary").textContent = `${completedCount} of ${TOTAL_QUESTIONS} revealed`;
+      byId("progressFill").style.width = `${(completedCount / TOTAL_QUESTIONS) * 100}%`;
+
+      renderOnlineScoreCards(room, round);
+      renderAnswerStatus(room, round);
+      renderOnlineSparkPanel(room, currentMeta);
+
+      byId("questionMetaLevel").textContent = `${currentMeta.level.label} round`;
+      byId("questionMetaNumber").textContent = `Question ${cursor + 1}`;
+      byId("questionText").textContent = question.question;
+
+      const optionsContainer = byId("optionsContainer");
+      optionsContainer.innerHTML = "";
+      ["A", "B", "C"].forEach((label, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.innerHTML = `<span class="option-label">${label}</span><span>${question.options[index]}</span>`;
+        if (hasMyCommit || isReveal) {
+          button.disabled = true;
+          button.classList.add("ghost-locked");
+        } else {
+          button.addEventListener("click", () => submitOnlineAnswer(index));
+        }
+        if (Number(myAnswerIndex) === index) {
+          button.classList.add("selected");
+        }
+        if (isReveal && index === question.correctAnswerIndex) {
+          button.classList.add("correct");
+        }
+        if (isReveal && Number(myAnswerIndex) === index && index !== question.correctAnswerIndex) {
+          button.classList.add("incorrect");
+        }
+        optionsContainer.appendChild(button);
+      });
+
+      renderOnlineFeedback(room, round, question, {
+        hasMyCommit,
+        bothCommitted,
+        bothRevealed,
+        isReveal,
+        localAnswer,
+        player
+      });
+
+      onlineState.controls.nextQuestionButton.hidden = !isReveal;
+      onlineState.controls.nextQuestionButton.textContent = cursor + 1 >= TOTAL_QUESTIONS
+        ? "Show final result"
+        : "Next question together";
+      showScreen("quizScreen");
+    }
+
+    function renderOnlineScoreCards(room, round) {
+      ROLE_KEYS.forEach((roleKey, index) => {
+        const meta = getPlayerMeta(roleKey);
+        const player = getRoomPlayer(room, roleKey);
+        const card = byId(`scoreCard${index}`);
+        card.classList.toggle("active", roleKey === onlineState.roleKey);
+        byId(`scoreValue${index}`).textContent = String(player.score || 0);
+        const committed = Boolean(round.commits && round.commits[roleKey]);
+        const reveal = room.lastReveal && room.lastReveal.answers && room.lastReveal.answers[roleKey];
+        const metaText = room.status === "reveal" && reveal
+          ? `${reveal.correct ? "Correct" : "Missed"} | best streak ${player.bestStreak || 0}`
+          : committed
+            ? "Answer locked privately"
+            : "Choosing on their phone";
+        byId(`scoreMeta${index}`).textContent = metaText;
+        card.querySelector(".score-name").textContent = meta.name;
+      });
+    }
+
+    function renderAnswerStatus(room, round) {
+      ROLE_KEYS.forEach((roleKey, index) => {
+        const card = byId(`answerStatusCard${index}`);
+        const stateLine = byId(`answerStatusState${index}`);
+        const committed = Boolean(round.commits && round.commits[roleKey]);
+        const revealed = round.reveals && round.reveals[roleKey];
+        card.classList.toggle("locked", committed || room.status === "reveal");
+        if (room.status === "reveal" && revealed) {
+          const letter = ["A", "B", "C"][Number(revealed.answerIndex)] || "?";
+          const result = room.lastReveal?.answers?.[roleKey]?.correct ? "correct" : "not quite";
+          stateLine.innerHTML = `<strong>Picked ${letter}</strong><br>${result}`;
+        } else if (committed) {
+          stateLine.innerHTML = "<strong>Locked</strong><br>Choice hidden until both answer.";
+        } else {
+          stateLine.textContent = "Still choosing.";
+        }
+      });
+    }
+
+    function renderOnlineSparkPanel(room, currentMeta) {
+      const completed = room.status === "reveal" ? Number(room.questionCursor || 0) + 1 : Number(room.questionCursor || 0);
+      const totalCorrect = ROLE_KEYS.reduce((sum, roleKey) => sum + Number(getRoomPlayer(room, roleKey).score || 0), 0);
+      const possible = Math.max(1, completed * ROLE_KEYS.length);
+      const accuracy = Math.round((totalCorrect / possible) * 100);
+      const streakBoost = Math.min(ROLE_KEYS.reduce((sum, roleKey) => sum + Number(getRoomPlayer(room, roleKey).streak || 0), 0) * 2, 18);
+      const chemistry = completed === 0 ? 0 : Math.min(100, accuracy + streakBoost);
+      const yourStreak = Number(getRoomPlayer(room, onlineState.roleKey).streak || 0);
+
+      byId("chemistryPercent").textContent = `${chemistry}%`;
+      byId("chemistryFill").style.width = `${chemistry === 0 ? 6 : chemistry}%`;
+      byId("chemistryLabel").textContent = getChemistryLabel(chemistry);
+      byId("streakValue").textContent = String(yourStreak);
+      byId("streakCopy").textContent = getStreakCopy(yourStreak);
+      byId("curiosityLine").textContent = getRotatingOnlineLine(currentMeta.level.key, Number(room.questionCursor || 0));
+    }
+
+    function renderOnlineFeedback(room, round, question, details) {
+      const feedbackBox = byId("feedbackBox");
+      feedbackBox.className = "feedback show";
+
+      if (details.isReveal && room.lastReveal) {
+        const myResult = room.lastReveal.answers && room.lastReveal.answers[onlineState.roleKey];
+        const otherRole = getOtherRoleKey(onlineState.roleKey);
+        const otherResult = room.lastReveal.answers && room.lastReveal.answers[otherRole];
+        const myLetter = ["A", "B", "C"][Number(myResult?.answerIndex)] || "?";
+        const otherLetter = ["A", "B", "C"][Number(otherResult?.answerIndex)] || "?";
+        feedbackBox.classList.add(myResult?.correct ? "success" : "error");
+        feedbackBox.innerHTML = myResult?.correct
+          ? `<strong>Correct. You picked ${myLetter}.</strong><small>${question.explanation} ${getPlayerMeta(getOtherRoleKey(onlineState.roleKey)).name} picked ${otherLetter}.</small>`
+          : `<strong>Not quite. You picked ${myLetter}.</strong><small>The correct answer was ${question.options[question.correctAnswerIndex]}. ${question.explanation} ${getPlayerMeta(getOtherRoleKey(onlineState.roleKey)).name} picked ${otherLetter}.</small>`;
+        return;
+      }
+
+      if (details.hasMyCommit && details.bothCommitted && !details.bothRevealed) {
+        feedbackBox.classList.add("success");
+        feedbackBox.innerHTML = "<strong>Both answers are locked.</strong><small>Revealing choices and syncing scores now...</small>";
+        return;
+      }
+
+      if (details.hasMyCommit) {
+        feedbackBox.classList.add("success");
+        feedbackBox.innerHTML = `<strong>Your answer is locked privately.</strong><small>Waiting for ${getPlayerMeta(getOtherRoleKey(onlineState.roleKey)).name} to answer on their phone.</small>`;
+        return;
+      }
+
+      feedbackBox.classList.add("success");
+      feedbackBox.innerHTML = "<strong>Pick your answer.</strong><small>Your choice becomes a hidden lock first. The answer is revealed only after both players lock in.</small>";
+    }
+
+    async function submitOnlineAnswer(answerIndex) {
+      const room = onlineState.room;
+      if (!room || room.status !== "answering") {
+        return;
+      }
+      const roundId = room.roundId || makeRoundId(Number(room.questionCursor || 0));
+      const round = getRound(room);
+      if (round.commits && round.commits[onlineState.roleKey]) {
+        return;
+      }
+
+      try {
+        const firebase = await getFirebaseClient();
+        const nonce = makeNonce();
+        const hash = hashLockedAnswer(room.code, roundId, onlineState.roleKey, answerIndex, nonce);
+        saveLocalAnswer(room.code, roundId, onlineState.roleKey, { answerIndex, nonce, hash });
+        await firebase.update(firebase.ref(firebase.database), {
+          [`rooms/${room.code}/rounds/${roundId}/commits/${onlineState.roleKey}`]: {
+            hash,
+            lockedAt: Date.now()
+          },
+          [`rooms/${room.code}/updatedAt`]: Date.now()
+        });
+      } catch (error) {
+        showInlineQuizError(error.message);
+      }
+    }
+
+    async function maybeRevealMyLockedAnswer(room) {
+      if (room.status !== "answering" || !haveBothCommitted(room)) {
+        return;
+      }
+      const roundId = room.roundId || makeRoundId(Number(room.questionCursor || 0));
+      const inFlightKey = `${room.code}:${roundId}:${onlineState.roleKey}`;
+      const round = getRound(room);
+      if (onlineState.revealInFlight === inFlightKey || (round.reveals && round.reveals[onlineState.roleKey])) {
+        return;
+      }
+
+      const localAnswer = readLocalAnswer(room.code, roundId, onlineState.roleKey);
+      const lockedHash = round.commits?.[onlineState.roleKey]?.hash;
+      if (!localAnswer || localAnswer.hash !== lockedHash) {
+        showInlineQuizError("This phone lost its private answer cache before reveal. Reopen the original phone or restart the room.");
+        return;
+      }
+
+      onlineState.revealInFlight = inFlightKey;
+      try {
+        const firebase = await getFirebaseClient();
+        await firebase.update(firebase.ref(firebase.database), {
+          [`rooms/${room.code}/rounds/${roundId}/reveals/${onlineState.roleKey}`]: {
+            answerIndex: Number(localAnswer.answerIndex),
+            nonce: localAnswer.nonce,
+            revealedAt: Date.now()
+          },
+          [`rooms/${room.code}/updatedAt`]: Date.now()
+        });
+      } catch (error) {
+        showInlineQuizError(error.message);
+      } finally {
+        onlineState.revealInFlight = "";
+      }
+    }
+
+    async function maybeFinalizeOnlineRound(room) {
+      if (room.status !== "answering" || !haveBothRevealed(room)) {
+        return;
+      }
+      const roundId = room.roundId || makeRoundId(Number(room.questionCursor || 0));
+      const inFlightKey = `${room.code}:${roundId}`;
+      if (onlineState.finalizeInFlight === inFlightKey) {
+        return;
+      }
+
+      onlineState.finalizeInFlight = inFlightKey;
+      try {
+        const firebase = await getFirebaseClient();
+        await firebase.runTransaction(firebase.ref(firebase.database, `rooms/${room.code}`), (currentRoom) => {
+          if (!currentRoom || currentRoom.status !== "answering" || currentRoom.roundId !== roundId) {
+            return currentRoom;
+          }
+          const currentRound = getRound(currentRoom);
+          if (!haveBothRevealed(currentRoom) || !lockedAnswersValidate(currentRoom, currentRound)) {
+            return currentRoom;
+          }
+
+          const cursor = Number(currentRoom.questionCursor || 0);
+          const question = QUESTION_BANK[cursor];
+          const players = { ...currentRoom.players };
+          const answers = {};
+
+          ROLE_KEYS.forEach((roleKey) => {
+            const answerIndex = Number(currentRound.reveals[roleKey].answerIndex);
+            const correct = answerIndex === question.correctAnswerIndex;
+            const player = { ...players[roleKey] };
+            player.answeredCount = Number(player.answeredCount || 0) + 1;
+            if (correct) {
+              player.score = Number(player.score || 0) + 1;
+              player.streak = Number(player.streak || 0) + 1;
+              player.bestStreak = Math.max(Number(player.bestStreak || 0), player.streak);
+            } else {
+              player.streak = 0;
+            }
+            players[roleKey] = player;
+            answers[roleKey] = { answerIndex, correct };
+          });
+
+          return {
+            ...currentRoom,
+            status: "reveal",
+            players,
+            lastReveal: {
+              roundId,
+              questionId: question.id,
+              correctAnswerIndex: question.correctAnswerIndex,
+              explanation: question.explanation,
+              answers,
+              revealedAt: Date.now()
+            },
+            updatedAt: Date.now()
+          };
+        });
+      } catch (error) {
+        showInlineQuizError(error.message);
+      } finally {
+        onlineState.finalizeInFlight = "";
+      }
+    }
+
+    async function advanceSyncedRoom() {
+      const room = onlineState.room;
+      if (!room || room.status !== "reveal") {
+        return;
+      }
+      try {
+        const firebase = await getFirebaseClient();
+        await firebase.runTransaction(firebase.ref(firebase.database, `rooms/${room.code}`), (currentRoom) => {
+          if (!currentRoom || currentRoom.status !== "reveal") {
+            return currentRoom;
+          }
+          const nextCursor = Number(currentRoom.questionCursor || 0) + 1;
+          if (nextCursor >= TOTAL_QUESTIONS) {
+            return {
+              ...currentRoom,
+              status: "finished",
+              finishedAt: Date.now(),
+              updatedAt: Date.now()
+            };
+          }
+          return {
+            ...currentRoom,
+            status: "answering",
+            questionCursor: nextCursor,
+            roundId: makeRoundId(nextCursor),
+            lastReveal: null,
+            updatedAt: Date.now()
+          };
+        });
+      } catch (error) {
+        showInlineQuizError(error.message);
+      }
+    }
+
+    function renderOnlineResults(room) {
+      const s0 = Number(getRoomPlayer(room, ROLE_KEYS[0]).score || 0);
+      const s1 = Number(getRoomPlayer(room, ROLE_KEYS[1]).score || 0);
+      const p0 = Math.round((s0 / TOTAL_QUESTIONS) * 100);
+      const p1 = Math.round((s1 / TOTAL_QUESTIONS) * 100);
+      const scoresRow = byId("finalScoresRow");
+      scoresRow.innerHTML = "";
+
+      ROLE_KEYS.forEach((roleKey, index) => {
+        const score = index === 0 ? s0 : s1;
+        const pct = index === 0 ? p0 : p1;
+        const isWinner = (index === 0 && s0 > s1) || (index === 1 && s1 > s0);
+        const pill = document.createElement("div");
+        pill.className = `final-score-pill${isWinner ? " winner-pill" : ""}`;
+        pill.innerHTML = `<span class="pill-name">${getPlayerMeta(roleKey).name}</span><span class="pill-score">${score} / ${TOTAL_QUESTIONS}</span><span class="pill-pct">${pct}%</span>`;
+        scoresRow.appendChild(pill);
+      });
+
+      if (s0 > s1) {
+        byId("finalVerdict").textContent = "Chakli takes the midnight crown. ♥";
+        byId("finalNote").textContent = `Chakli scored ${s0} (${p0}%) vs Cupcake's ${s1} (${p1}%). Both phones saw the same final result.`;
+      } else if (s1 > s0) {
+        byId("finalVerdict").textContent = "Cupcake steals the final look. ✦";
+        byId("finalNote").textContent = `Cupcake scored ${s1} (${p1}%) vs Chakli's ${s0} (${p0}%). Both phones saw the same final result.`;
+      } else {
+        byId("finalVerdict").textContent = "A tie! Perfectly matched energy tonight. 💞";
+        byId("finalNote").textContent = `Both finished on ${s0}/${TOTAL_QUESTIONS} (${p0}%). No one gets to be smug for more than five seconds.`;
+      }
+
+      const awardsSection = byId("awardsSection");
+      awardsSection.innerHTML = "";
+      buildOnlineAwards(room).forEach((award) => {
+        const chip = document.createElement("div");
+        chip.className = "award-chip";
+        chip.innerHTML = `<span class="award-icon">${award.icon}</span><span class="award-name">${award.name}</span><span class="award-player">${award.player}</span>`;
+        awardsSection.appendChild(chip);
+      });
+
+      showScreen("resultScreen");
+    }
+
+    function buildOnlineAwards(room) {
+      const awards = ROLE_KEYS.map((roleKey) => {
+        const player = getRoomPlayer(room, roleKey);
+        const score = Number(player.score || 0);
+        const pct = Math.round((score / TOTAL_QUESTIONS) * 100);
+        const streak = Number(player.bestStreak || 0);
+        let icon = "☕";
+        let name = "The Chill Player";
+        if (pct >= 90) { icon = "🏆"; name = "The Trivia Legend"; }
+        else if (pct >= 75) { icon = "🧠"; name = "The Trivia Nerd"; }
+        else if (pct >= 60) { icon = "✨"; name = "The Confident Guesser"; }
+        else if (streak >= 5) { icon = "🔥"; name = "The Streak Flirt"; }
+        else if (pct >= 35) { icon = "🌙"; name = "The Cozy Guesser"; }
+        return { player: getPlayerMeta(roleKey).name, icon, name };
+      });
+
+      if (Number(getRoomPlayer(room, ROLE_KEYS[0]).score || 0) === Number(getRoomPlayer(room, ROLE_KEYS[1]).score || 0)) {
+        awards.push({ player: "Chakli & Cupcake", icon: "💞", name: "Perfect Match" });
+      }
+      return awards;
+    }
+
+    async function leaveOnlineRoom() {
+      if (!onlineState.roomCode || !onlineState.roleKey) {
+        showScreen("startScreen");
+        return;
+      }
+      try {
+        const firebase = await getFirebaseClient();
+        await firebase.update(firebase.ref(firebase.database, `rooms/${onlineState.roomCode}/players/${onlineState.roleKey}`), {
+          online: false,
+          lastSeen: Date.now()
+        });
+      } catch (error) {
+        setFirebaseStatus(error.message, "error");
+      }
+      if (onlineState.unsubscribeRoom) {
+        onlineState.unsubscribeRoom();
+        onlineState.unsubscribeRoom = null;
+      }
+      onlineState.roomCode = "";
+      onlineState.roleKey = "";
+      onlineState.room = null;
+      localStorage.removeItem(ONLINE_STORAGE_KEY);
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      showScreen("startScreen");
+    }
+
+    async function copyRoomInvite(type) {
+      const value = type === "code" ? onlineState.roomCode : buildInviteLink(onlineState.roomCode);
+      try {
+        await navigator.clipboard.writeText(value);
+        byId("roomStatusLine").textContent = type === "code" ? "Room code copied." : "Invite link copied.";
+        byId("roomStatusLine").className = "status-line success";
+      } catch (error) {
+        byId("roomStatusLine").textContent = "Could not copy automatically. Select the link above and copy it manually.";
+        byId("roomStatusLine").className = "status-line error";
+      }
+    }
+
+    function makeOnlinePlayer(roleKey) {
+      const meta = getPlayerMeta(roleKey);
+      return {
+        id: onlineState.playerId,
+        roleKey,
+        name: meta.name,
+        online: true,
+        joinedAt: Date.now(),
+        lastSeen: Date.now(),
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        answeredCount: 0
+      };
+    }
+
+    async function generateUniqueRoomCode(firebase) {
+      for (let attempt = 0; attempt < 8; attempt += 1) {
+        const code = Array.from({ length: 6 }, () => ROOM_CODE_ALPHABET[Math.floor(Math.random() * ROOM_CODE_ALPHABET.length)]).join("");
+        const snapshot = await firebase.get(firebase.ref(firebase.database, `rooms/${code}`));
+        if (!snapshot.exists()) {
+          return code;
+        }
+      }
+      throw new Error("Could not find a free room code. Try again.");
+    }
+
+    function hasBothPlayers(room) {
+      return ROLE_KEYS.every((roleKey) => room.players && room.players[roleKey] && room.players[roleKey].id);
+    }
+
+    function haveBothCommitted(room) {
+      const round = getRound(room);
+      return hasBothPlayers(room) && ROLE_KEYS.every((roleKey) => round.commits && round.commits[roleKey] && round.commits[roleKey].hash);
+    }
+
+    function haveBothRevealed(room) {
+      const round = getRound(room);
+      return haveBothCommitted(room) && ROLE_KEYS.every((roleKey) => round.reveals && round.reveals[roleKey] && Number.isInteger(Number(round.reveals[roleKey].answerIndex)));
+    }
+
+    function lockedAnswersValidate(room, round) {
+      return ROLE_KEYS.every((roleKey) => {
+        const reveal = round.reveals && round.reveals[roleKey];
+        const commit = round.commits && round.commits[roleKey];
+        if (!reveal || !commit) {
+          return false;
+        }
+        const hash = hashLockedAnswer(room.code, room.roundId, roleKey, Number(reveal.answerIndex), reveal.nonce);
+        return hash === commit.hash;
+      });
+    }
+
+    function getRound(room) {
+      return (room.rounds && room.rounds[room.roundId]) || { commits: {}, reveals: {} };
+    }
+
+    function getRoomPlayer(room, roleKey) {
+      return (room.players && room.players[roleKey]) || { score: 0, streak: 0, bestStreak: 0, answeredCount: 0 };
+    }
+
+    function getPlayerMeta(roleKey) {
+      return PLAYERS[ROLE_KEYS.indexOf(roleKey)] || PLAYERS[0];
+    }
+
+    function getOtherRoleKey(roleKey) {
+      return roleKey === ROLE_KEYS[0] ? ROLE_KEYS[1] : ROLE_KEYS[0];
+    }
+
+    function makeRoundId(cursor) {
+      return `q${String(cursor + 1).padStart(3, "0")}`;
+    }
+
+    function getQuestionMeta(cursor) {
+      const question = QUESTION_BANK[cursor];
+      const levelIndex = LEVELS.findIndex((level) => level.key === question.level);
+      const level = LEVELS[levelIndex];
+      const questionsBefore = QUESTION_BANK.slice(0, cursor).filter((item) => item.level === question.level).length;
+      const levelTotal = QUESTION_BANK.filter((item) => item.level === question.level).length;
+      return {
+        level,
+        levelNumber: questionsBefore + 1,
+        levelTotal
+      };
+    }
+
+    function getRotatingOnlineLine(levelKey, cursor) {
+      const lines = LEVEL_SPARK_LINES[levelKey] || LEVEL_SPARK_LINES.easy;
+      return lines[(cursor + ROLE_KEYS.indexOf(onlineState.roleKey)) % lines.length];
+    }
+
+    function hashLockedAnswer(roomCode, roundId, roleKey, answerIndex, nonce) {
+      return cyrb53(`${roomCode}:${roundId}:${roleKey}:${answerIndex}:${nonce}`);
+    }
+
+    function cyrb53(value, seed = 0) {
+      let h1 = 0xdeadbeef ^ seed;
+      let h2 = 0x41c6ce57 ^ seed;
+      for (let i = 0; i < value.length; i += 1) {
+        const ch = value.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+
+    function makeNonce() {
+      const values = new Uint32Array(4);
+      crypto.getRandomValues(values);
+      return Array.from(values, (value) => value.toString(36)).join("-");
+    }
+
+    function localAnswerKey(roomCode, roundId, roleKey) {
+      return `friendsQuizAnswer:${roomCode}:${roundId}:${roleKey}`;
+    }
+
+    function saveLocalAnswer(roomCode, roundId, roleKey, answer) {
+      localStorage.setItem(localAnswerKey(roomCode, roundId, roleKey), JSON.stringify(answer));
+    }
+
+    function readLocalAnswer(roomCode, roundId, roleKey) {
+      try {
+        return JSON.parse(localStorage.getItem(localAnswerKey(roomCode, roundId, roleKey)) || "null");
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveOnlineSession(roomCode, roleKey) {
+      localStorage.setItem(ONLINE_STORAGE_KEY, JSON.stringify({ roomCode, roleKey, playerId: onlineState.playerId }));
+    }
+
+    function readOnlineSession() {
+      try {
+        const session = JSON.parse(localStorage.getItem(ONLINE_STORAGE_KEY) || "null");
+        return session && session.playerId === onlineState.playerId ? session : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function buildInviteLink(roomCode) {
+      const url = new URL(window.location.href);
+      url.hash = `room=${roomCode}`;
+      return url.toString();
+    }
+
+    function setRoomHash(roomCode) {
+      const url = new URL(window.location.href);
+      url.hash = `room=${roomCode}`;
+      history.replaceState(null, "", url.toString());
+    }
+
+    function setFirebaseStatus(message, tone = "") {
+      const status = byId("firebaseStatus");
+      status.textContent = message;
+      status.className = `status-line ${tone}`;
+    }
+
+    function setCharacterStatus(message, tone = "") {
+      const status = byId("characterStatusLine");
+      status.textContent = message;
+      status.className = `status-line ${tone}`;
+    }
+
+    function showInlineQuizError(message) {
+      const feedbackBox = byId("feedbackBox");
+      feedbackBox.className = "feedback show error";
+      feedbackBox.innerHTML = `<strong>Sync needs attention.</strong><small>${message}</small>`;
+    }
   </script>
 </body>
 </html>

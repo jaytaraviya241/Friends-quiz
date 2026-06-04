@@ -1579,6 +1579,13 @@
       opacity: 0.78;
     }
 
+    .room-start-card,
+    #roomScreen,
+    .answer-status-grid,
+    .next-question-button {
+      display: none !important;
+    }
+
     @media (max-width: 640px) {
       .join-row,
       .room-player-grid,
@@ -1609,7 +1616,7 @@
           <div class="hero-copy">
             <span class="eyebrow">Midnight blue couple quiz</span>
             <h1>Who's the Biggest Friends Fan?</h1>
-            <p class="lead">A real two-phone Friends showdown for Chakli and Cupcake. Create a room, send the link, answer privately, then reveal the truth only when both of you have locked in.</p>
+            <p class="lead">A moodier, flirtier Friends showdown for Chakli and Cupcake. Every round builds a little more curiosity, a little more tension, and a lot more late-night competitive chemistry.</p>
             <div class="badge-row">
               <div class="player-chip sun"><span></span>Chakli</div>
               <div class="player-chip berry"><span></span>Cupcake</div>
@@ -1642,14 +1649,14 @@
           </div>
 
           <div class="hero-actions">
-            <button class="button primary" id="showRulesButton">Create a room</button>
-            <button class="button secondary" id="skipToRulesButton">How it works</button>
+            <button class="button primary" id="showRulesButton">Start the midnight duel</button>
+            <button class="button secondary" id="skipToRulesButton">Preview the vibe</button>
           </div>
         </div>
 
         <aside class="hero-card">
           <h3>Tonight's vibe</h3>
-          <p>Both players answer the same question at the same time. Your answer locks privately, the room waits for the other phone, and the correct answer appears only after both choices are in.</p>
+          <p>Both players answer the same 100-question set in the same order for a fair matchup. Each correct answer adds a point, boosts the energy, and pushes the chemistry meter a little higher.</p>
 
           <div class="level-grid">
             <article class="level-pill easy">
@@ -1669,9 +1676,9 @@
           <div class="panel">
             <h3>Why this one feels electric</h3>
             <ul class="rules-list">
-              <li><strong>1</strong><p>Create a private room code and send the invite link to the other phone.</p></li>
-              <li><strong>2</strong><p>Both choices lock before anyone sees the correct answer or score change.</p></li>
-              <li><strong>3</strong><p>The final screen lands on both phones with synced scores, streaks, and couple awards.</p></li>
+              <li><strong>1</strong><p>Either player can start. Whoever claims their character first gets the first run.</p></li>
+              <li><strong>2</strong><p>Every answer triggers instant feedback, a streak update, and a curiosity shift.</p></li>
+              <li><strong>3</strong><p>The final screen compares scores, percentages, and who owned the room.</p></li>
             </ul>
           </div>
         </aside>
@@ -1683,33 +1690,33 @@
         <div class="stack">
           <span class="eyebrow">Before the late-night sparks</span>
           <h2>How to play</h2>
-          <p>The suspense stays clean because both phones see the same question together. The app locks each answer, waits for both players, then reveals the correct choice and synced scores at the same time.</p>
+          <p>The game keeps the suspense clean. One player finishes the full set first, then the second player takes the exact same route through Easy, Normal, and Hard.</p>
         </div>
 
         <div class="rules-grid">
           <article class="panel">
             <h3>Core rules</h3>
             <ul class="rules-list">
-              <li><strong>A</strong><p>One player creates a room. The other joins by code or invite link from another phone.</p></li>
-              <li><strong>B</strong><p>There are 100 synced questions total: 35 Easy, 35 Normal, and 30 Hard.</p></li>
+              <li><strong>A</strong><p>Each player claims either Chakli or Cupcake. First claim decides who answers first.</p></li>
+              <li><strong>B</strong><p>There are 100 questions total: 35 Easy, 35 Normal, and 30 Hard.</p></li>
               <li><strong>C</strong><p>Every correct answer scores 1 point. Wrong answers score 0.</p></li>
-              <li><strong>D</strong><p>The correct answer and score update appear only after both players have locked their answers.</p></li>
+              <li><strong>D</strong><p>Answers lock instantly, show feedback, update the chemistry panel, then advance automatically.</p></li>
             </ul>
           </article>
 
           <article class="panel">
             <h3>Best way to play</h3>
             <ul class="rules-list">
-              <li><strong>1</strong><p>Pick your side on your own phone: Chakli or Cupcake.</p></li>
-              <li><strong>2</strong><p>Answer honestly before peeking at each other. The lock screen protects the suspense.</p></li>
-              <li><strong>3</strong><p>Use the synced reveal as your mini celebration, roast, or dramatic eye contact break.</p></li>
+              <li><strong>1</strong><p>Decide who wants the first run, then tap that character first.</p></li>
+              <li><strong>2</strong><p>Use the level intros as your handoff beats between rounds.</p></li>
+              <li><strong>3</strong><p>Watch the chemistry meter and streak tracker shift with every answer.</p></li>
               <li><strong>4</strong><p>If the scores match, the final card turns it into a shared photo-finish moment.</p></li>
             </ul>
           </article>
         </div>
 
         <div class="hero-actions">
-          <button class="button primary" id="beginQuizButton">Create the room</button>
+          <button class="button primary" id="beginQuizButton">Choose your characters</button>
           <button class="button secondary" id="backToStartButton">Back</button>
         </div>
       </div>
@@ -1719,8 +1726,8 @@
       <div class="char-select-layout">
         <div class="char-screen-header">
           <span class="eyebrow">Before we begin</span>
-          <h2>Claim your phone</h2>
-          <p class="char-screen-sub" id="characterScreenSub">Choose your side for this online room. The other player will claim the remaining character from their own phone.</p>
+          <h2>Who's playing who tonight?</h2>
+          <p class="char-screen-sub" id="characterScreenSub">Each player taps their character to claim it. Whoever claims first takes the first run.</p>
         </div>
 
         <div class="char-select-grid">
@@ -1728,7 +1735,7 @@
             <div class="char-emoji">🌻</div>
             <div class="char-name">Chakli</div>
             <p class="char-tagline" id="charTagline0">The quiz host. The tease. The one who started this whole thing.</p>
-            <button class="button primary char-claim-btn" id="charClaimBtn0">Claim Chakli</button>
+            <button class="button primary char-claim-btn" id="charClaimBtn0">I'm Chakli</button>
             <div class="char-claimed-badge" id="charClaimedBadge0">✓ Claimed!</div>
           </div>
 
@@ -1736,14 +1743,14 @@
             <div class="char-emoji">🧁</div>
             <div class="char-name">Cupcake</div>
             <p class="char-tagline" id="charTagline1">Sweet on the outside. Dangerously accurate on the inside.</p>
-            <button class="button secondary char-claim-btn" id="charClaimBtn1">Claim Cupcake</button>
+            <button class="button secondary char-claim-btn" id="charClaimBtn1">I'm Cupcake</button>
             <div class="char-claimed-badge" id="charClaimedBadge1">✓ Claimed!</div>
           </div>
         </div>
 
         <div class="char-actions">
-          <button class="button highlight" id="letsGoButton" disabled>Pick a character on this phone</button>
-          <button class="button secondary" id="charBackButton">Back</button>
+          <button class="button highlight" id="letsGoButton" disabled>First tap chooses who starts ↑</button>
+          <button class="button secondary" id="charBackButton">Back to rules</button>
           <p class="status-line" id="characterStatusLine"></p>
         </div>
       </div>
@@ -1827,7 +1834,7 @@
 
         <section class="progress-panel">
           <div class="progress-row">
-            <strong id="progressTitle">Shared room progress</strong>
+            <strong id="progressTitle">Progress through this player run</strong>
             <span id="progressSummary">0 of 100 answered</span>
           </div>
           <div class="progress-track">
@@ -1848,16 +1855,16 @@
 
         <section class="spark-panel">
           <article class="spark-card">
-            <span class="spark-label">Room chemistry</span>
+            <span class="spark-label">Chemistry meter</span>
             <strong class="spark-value" id="chemistryPercent">0%</strong>
             <div class="mini-meter">
               <div class="mini-meter-fill" id="chemistryFill"></div>
             </div>
             <span class="chemistry-label-text" id="chemistryLabel">Just Friends</span>
-            <p>Built from shared accuracy, streak pressure, and a little bit of swagger.</p>
+            <p>Built from accuracy, rhythm, and a little bit of swagger.</p>
           </article>
           <article class="spark-card">
-            <span class="spark-label">Your streak</span>
+            <span class="spark-label">Hot streak</span>
             <strong class="spark-value" id="streakValue">0</strong>
             <p id="streakCopy">One sharp answer can change the mood quickly.</p>
           </article>
@@ -1893,7 +1900,7 @@
         </div>
         <div class="hero-actions">
           <button class="button primary" id="screenshotButton">📸 Save this moment</button>
-          <button class="button primary" id="playAgainButton">Play again together</button>
+          <button class="button primary" id="playAgainButton">Play again</button>
         </div>
       </div>
     </section>
@@ -2094,6 +2101,7 @@
 
     let interstitialAction = null;
     let questionBuckets = null;
+    let playerOrder = [0, 1];
 
     function byId(id) {
       return document.getElementById(id);
@@ -2199,6 +2207,15 @@
       }
     }
 
+    function resetGameState(startPlayerIndex = playerOrder[0]) {
+      clearAdvanceTimer();
+      state.scores = [0, 0];
+      state.streaks = [0, 0];
+      state.bestStreaks = [0, 0];
+      state.consecutiveWrong = [0, 0];
+      resetPlayerProgress(startPlayerIndex);
+    }
+
     function setInterstitial({ ring, eyebrow, title, copy, metaItems, actionLabel, action }) {
       byId("interstitialRing").textContent = ring;
       byId("interstitialEyebrow").textContent = eyebrow;
@@ -2221,18 +2238,21 @@
 
     function showPlayerIntro(playerIndex) {
       const player = PLAYERS[playerIndex];
+      const turnIndex = Math.max(0, playerOrder.indexOf(playerIndex));
+      const firstPlayerIndex = playerOrder[0];
+      const firstPlayer = PLAYERS[firstPlayerIndex];
       setInterstitial({
         ring: player.name.slice(0, 3).toUpperCase(),
-        eyebrow: `Player ${playerIndex + 1}`,
-        title: playerIndex === 0
+        eyebrow: `Player ${turnIndex + 1}`,
+        title: turnIndex === 0
           ? `${player.name}, make the first move.`
           : `${player.name}, your turn to raise the temperature.`,
-        copy: playerIndex === 0
+        copy: turnIndex === 0
           ? "You get the first full run through all three levels. Keep it cool, flirt with the right answers, and set the tone."
-          : `Chakli finished on ${state.scores[0]} out of ${TOTAL_QUESTIONS}. Now it is your chance to steal the scene.`,
-        metaItems: playerIndex === 0
+          : `${firstPlayer.name} finished on ${state.scores[firstPlayerIndex]} out of ${TOTAL_QUESTIONS}. Now it is your chance to steal the scene.`,
+        metaItems: turnIndex === 0
           ? ["100 questions", "3 levels", "Blue-lit chemistry meter"]
-          : [`Chakli: ${state.scores[0]}/${TOTAL_QUESTIONS}`, "Same question order", "Keep the mystery alive"],
+          : [`${firstPlayer.name}: ${state.scores[firstPlayerIndex]}/${TOTAL_QUESTIONS}`, "Same question order", "Keep the mystery alive"],
         actionLabel: "Start this turn",
         action: () => showLevelIntro()
       });
@@ -2315,13 +2335,15 @@
     }
 
     function renderScoreCards() {
+      const currentTurnIndex = Math.max(0, playerOrder.indexOf(state.currentPlayerIndex));
       PLAYERS.forEach((player, index) => {
+        const playerTurnIndex = playerOrder.indexOf(index);
         const scoreCard = byId(`scoreCard${index}`);
         scoreCard.classList.toggle("active", index === state.currentPlayerIndex);
         byId(`scoreValue${index}`).textContent = String(state.scores[index]);
         byId(`scoreMeta${index}`).textContent = index === state.currentPlayerIndex
           ? `${state.answeredCount} answered | best streak ${state.bestStreaks[index]}`
-          : state.currentPlayerIndex === 0
+          : playerTurnIndex > currentTurnIndex
             ? "Waiting with mysterious confidence"
             : `Locked score ${state.scores[index]} | best streak ${state.bestStreaks[index]}`;
       });
@@ -2459,9 +2481,11 @@
         return;
       }
 
-      if (state.currentPlayerIndex === 0) {
-        resetPlayerProgress(1);
-        showPlayerIntro(1);
+      const currentTurnIndex = playerOrder.indexOf(state.currentPlayerIndex);
+      if (currentTurnIndex < playerOrder.length - 1) {
+        const nextPlayerIndex = playerOrder[currentTurnIndex + 1];
+        resetPlayerProgress(nextPlayerIndex);
+        showPlayerIntro(nextPlayerIndex);
         return;
       }
 
@@ -2580,19 +2604,19 @@
     }
 
     function restartGame() {
-      clearAdvanceTimer();
-      state.scores = [0, 0];
-      state.streaks = [0, 0];
-      state.bestStreaks = [0, 0];
-      state.consecutiveWrong = [0, 0];
-      resetPlayerProgress(0);
+      playerOrder = [0, 1];
+      charClaimOrder = [];
+      resetGameState(0);
       showScreen("startScreen");
     }
 
     let charClaimed = [false, false];
+    let charClaimOrder = [];
 
     function resetCharacterScreen() {
       charClaimed = [false, false];
+      charClaimOrder = [];
+      playerOrder = [0, 1];
       [0, 1].forEach((i) => {
         byId("charCard" + i).classList.remove("claimed");
         const btn = byId("charClaimBtn" + i);
@@ -2601,20 +2625,25 @@
       });
       const letsGo = byId("letsGoButton");
       letsGo.disabled = true;
-      letsGo.textContent = "Claim both characters first ↑";
+      letsGo.textContent = "First tap chooses who starts ↑";
     }
 
     function claimCharacter(i) {
       if (charClaimed[i]) return;
       charClaimed[i] = true;
+      charClaimOrder.push(i);
       byId("charCard" + i).classList.add("claimed");
       const btn = byId("charClaimBtn" + i);
       btn.disabled = true;
       btn.textContent = "✓ Claimed";
       if (charClaimed[0] && charClaimed[1]) {
+        playerOrder = [...charClaimOrder];
         const letsGo = byId("letsGoButton");
         letsGo.disabled = false;
-        letsGo.textContent = "Let's go! 🚀";
+        letsGo.textContent = `Start with ${PLAYERS[playerOrder[0]].name}`;
+      } else {
+        const otherIndex = i === 0 ? 1 : 0;
+        byId("letsGoButton").textContent = `${PLAYERS[i].name} starts. Claim ${PLAYERS[otherIndex].name}.`;
       }
     }
 
@@ -2639,8 +2668,8 @@
       byId("charClaimBtn0").addEventListener("click", () => claimCharacter(0));
       byId("charClaimBtn1").addEventListener("click", () => claimCharacter(1));
       byId("letsGoButton").addEventListener("click", () => {
-        restartGame();
-        showPlayerIntro(0);
+        resetGameState(playerOrder[0]);
+        showPlayerIntro(playerOrder[0]);
       });
       byId("charBackButton").addEventListener("click", () => showScreen("rulesScreen"));
       byId("interstitialActionButton").addEventListener("click", () => {
@@ -2686,7 +2715,10 @@
       controls: {}
     };
 
-    bootOnlineMultiplayer();
+    const ENABLE_ONLINE_ROOMS = false;
+    if (ENABLE_ONLINE_ROOMS && hasFirebaseConfig()) {
+      bootOnlineMultiplayer();
+    }
 
     function bootOnlineMultiplayer() {
       onlineState.controls = takeOverControls([
